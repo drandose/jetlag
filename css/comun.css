@@ -24,3 +24,94 @@ body {
   color: var(--color-texto);
   background-color: var(--color-blanco);
 }
+
+/* Botones */
+.boton {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.boton-principal {
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+}
+
+/* Cabecera */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 87px;
+  padding: 0 80px;
+  background-color: var(--color-principal);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-blanco);
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo-icono {
+  width: 48px;
+  height: 48px;
+  padding: 3px;
+  border-radius: 50%;
+  background-color: var(--color-blanco);
+}
+
+.menu {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.menu a {
+  color: var(--color-bordes);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--color-blanco);
+}
+
+/* Enlace de la página en la que estamos */
+.menu a.actual {
+  color: var(--color-blanco);
+  font-weight: 600;
+}
+
+.cabecera-acciones {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.selector-idioma {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-blanco);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Bandera de España hecha con tres franjas: roja, amarilla y roja */
+.bandera-espana {
+  width: 24px;
+  height: 16px;
+  background: linear-gradient(#AA151B 25%, #F1BF00 25%, #F1BF00 75%, #AA151B 75%);
+}
