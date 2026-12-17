@@ -42,6 +42,250 @@
 
   <main>
 
+    <!-- Portada con buscador -->
+    <section class="hero">
+      <p class="hero-aviso">[ Imagen / vídeo de portada ]</p>
+      <h1 class="hero-titulo">Descubre tu próximo destino</h1>
+      <p class="hero-subtitulo">Viajes a medida, paquetes y escapadas con el mejor asesoramiento</p>
+
+      <form class="buscador" action="explorar-viajes.html">
+        <label class="campo">
+          <span class="campo-etiqueta">Destino</span>
+          <input type="text" name="destino" placeholder="¿A dónde quieres ir?">
+        </label>
+        <label class="campo">
+          <span class="campo-etiqueta">Salida</span>
+          <input type="date" name="salida">
+        </label>
+        <label class="campo">
+          <span class="campo-etiqueta">Regreso</span>
+          <input type="date" name="regreso">
+        </label>
+        <label class="campo">
+          <span class="campo-etiqueta">Viajeros</span>
+          <select name="viajeros">
+            <option>1 adulto</option>
+            <option selected>2 adultos</option>
+            <option>3 adultos</option>
+            <option>4 adultos</option>
+          </select>
+        </label>
+        <button type="submit" class="boton boton-principal">Buscar</button>
+      </form>
+    </section>
+
+    <!-- Destinos destacados: carrusel de 6 tarjetas -->
+    <section class="seccion">
+      <div class="encabezado-seccion">
+        <h2 class="titulo-seccion">Destinos destacados</h2>
+        <p class="subtitulo-seccion">Los lugares más buscados por nuestros viajeros</p>
+      </div>
+
+      <div class="carrusel">
+        <div class="carrusel-ventana">
+          <div class="carrusel-pista" id="carrusel-pista">
+            <article class="tarjeta tarjeta-destino">
+              <div class="hueco-imagen tarjeta-destino-imagen">Imagen</div>
+              <div class="tarjeta-destino-contenido">
+                <h3 class="tarjeta-destino-nombre">Destino 1</h3>
+                <p class="texto-secundario">Europa</p>
+              </div>
+            </article>
+            <article class="tarjeta tarjeta-destino">
+              <div class="hueco-imagen tarjeta-destino-imagen">Imagen</div>
+              <div class="tarjeta-destino-contenido">
+                <h3 class="tarjeta-destino-nombre">Destino 2</h3>
+                <p class="texto-secundario">Caribe</p>
+              </div>
+            </article>
+            <article class="tarjeta tarjeta-destino">
+              <div class="hueco-imagen tarjeta-destino-imagen">Imagen</div>
+              <div class="tarjeta-destino-contenido">
+                <h3 class="tarjeta-destino-nombre">Destino 3</h3>
+                <p class="texto-secundario">Asia</p>
+              </div>
+            </article>
+            <article class="tarjeta tarjeta-destino">
+              <div class="hueco-imagen tarjeta-destino-imagen">Imagen</div>
+              <div class="tarjeta-destino-contenido">
+                <h3 class="tarjeta-destino-nombre">Destino 4</h3>
+                <p class="texto-secundario">América</p>
+              </div>
+            </article>
+            <article class="tarjeta tarjeta-destino">
+              <div class="hueco-imagen tarjeta-destino-imagen">Imagen</div>
+              <div class="tarjeta-destino-contenido">
+                <h3 class="tarjeta-destino-nombre">Destino 5</h3>
+                <p class="texto-secundario">África</p>
+              </div>
+            </article>
+            <article class="tarjeta tarjeta-destino">
+              <div class="hueco-imagen tarjeta-destino-imagen">Imagen</div>
+              <div class="tarjeta-destino-contenido">
+                <h3 class="tarjeta-destino-nombre">Destino 6</h3>
+                <p class="texto-secundario">Oceanía</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <button type="button" class="carrusel-flecha carrusel-flecha-anterior" id="flecha-anterior" aria-label="Anterior">‹</button>
+        <button type="button" class="carrusel-flecha carrusel-flecha-siguiente" id="flecha-siguiente" aria-label="Siguiente">›</button>
+      </div>
+
+      <div class="carrusel-puntos">
+        <span class="carrusel-punto activo"></span>
+        <span class="carrusel-punto"></span>
+        <span class="carrusel-punto"></span>
+      </div>
+
+      <div class="centrado">
+        <a href="explorar-viajes.html" class="boton boton-secundario">Ver todos los destinos</a>
+      </div>
+    </section>
+
+    <!-- Ofertas y paquetes -->
+    <section class="seccion seccion-alterna">
+      <div class="encabezado-seccion">
+        <h2 class="titulo-seccion">Ofertas y paquetes</h2>
+        <p class="subtitulo-seccion">Viajes con vuelo y hotel al mejor precio</p>
+      </div>
+
+      <div class="fila-tres">
+        <article class="tarjeta tarjeta-oferta">
+          <div class="hueco-imagen tarjeta-oferta-imagen">Imagen</div>
+          <div class="tarjeta-oferta-contenido">
+            <p class="etiqueta-oferta">Oferta · -00%</p>
+            <h3 class="tarjeta-titulo">Título del paquete</h3>
+            <p class="texto-secundario">0 noches · Vuelo + hotel · Régimen</p>
+            <div class="tarjeta-oferta-pie">
+              <div>
+                <p class="precio-desde">desde</p>
+                <p class="precio">000 €</p>
+              </div>
+              <a href="ficha-paquete.html" class="boton boton-principal">Ver oferta</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-oferta">
+          <div class="hueco-imagen tarjeta-oferta-imagen">Imagen</div>
+          <div class="tarjeta-oferta-contenido">
+            <p class="etiqueta-oferta">Oferta · -00%</p>
+            <h3 class="tarjeta-titulo">Título del paquete</h3>
+            <p class="texto-secundario">0 noches · Vuelo + hotel · Régimen</p>
+            <div class="tarjeta-oferta-pie">
+              <div>
+                <p class="precio-desde">desde</p>
+                <p class="precio">000 €</p>
+              </div>
+              <a href="ficha-paquete.html" class="boton boton-principal">Ver oferta</a>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta tarjeta-oferta">
+          <div class="hueco-imagen tarjeta-oferta-imagen">Imagen</div>
+          <div class="tarjeta-oferta-contenido">
+            <p class="etiqueta-oferta">Oferta · -00%</p>
+            <h3 class="tarjeta-titulo">Título del paquete</h3>
+            <p class="texto-secundario">0 noches · Vuelo + hotel · Régimen</p>
+            <div class="tarjeta-oferta-pie">
+              <div>
+                <p class="precio-desde">desde</p>
+                <p class="precio">000 €</p>
+              </div>
+              <a href="ficha-paquete.html" class="boton boton-principal">Ver oferta</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Por qué elegirnos -->
+    <section class="seccion">
+      <div class="encabezado-seccion">
+        <h2 class="titulo-seccion">Por qué elegirnos</h2>
+        <p class="subtitulo-seccion">Todo lo que necesitas para viajar con tranquilidad</p>
+      </div>
+
+      <div class="ventajas">
+        <div class="ventaja">
+          <div class="ventaja-icono"></div>
+          <h3 class="ventaja-titulo">Mejor precio</h3>
+          <p class="texto-secundario">Texto breve que explica la ventaja.</p>
+        </div>
+        <div class="ventaja">
+          <div class="ventaja-icono"></div>
+          <h3 class="ventaja-titulo">Atención 24/7</h3>
+          <p class="texto-secundario">Texto breve que explica la ventaja.</p>
+        </div>
+        <div class="ventaja">
+          <div class="ventaja-icono"></div>
+          <h3 class="ventaja-titulo">Viajes a medida</h3>
+          <p class="texto-secundario">Texto breve que explica la ventaja.</p>
+        </div>
+        <div class="ventaja">
+          <div class="ventaja-icono"></div>
+          <h3 class="ventaja-titulo">Pago seguro</h3>
+          <p class="texto-secundario">Texto breve que explica la ventaja.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="seccion seccion-alterna">
+      <div class="encabezado-seccion">
+        <h2 class="titulo-seccion">Lo que dicen nuestros clientes</h2>
+        <p class="subtitulo-seccion">Miles de viajeros ya han confiado en nosotros</p>
+      </div>
+
+      <div class="fila-tres">
+        <article class="tarjeta testimonio">
+          <p class="testimonio-estrellas">★★★★★</p>
+          <p class="testimonio-texto">“Texto de la opinión del cliente sobre su experiencia de viaje con la agencia. Dos o tres líneas.”</p>
+          <div class="testimonio-autor">
+            <div class="testimonio-avatar"></div>
+            <div>
+              <p class="testimonio-nombre">Nombre Apellido</p>
+              <p class="testimonio-viaje">Viaje a Destino</p>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta testimonio">
+          <p class="testimonio-estrellas">★★★★★</p>
+          <p class="testimonio-texto">“Texto de la opinión del cliente sobre su experiencia de viaje con la agencia. Dos o tres líneas.”</p>
+          <div class="testimonio-autor">
+            <div class="testimonio-avatar"></div>
+            <div>
+              <p class="testimonio-nombre">Nombre Apellido</p>
+              <p class="testimonio-viaje">Viaje a Destino</p>
+            </div>
+          </div>
+        </article>
+        <article class="tarjeta testimonio">
+          <p class="testimonio-estrellas">★★★★★</p>
+          <p class="testimonio-texto">“Texto de la opinión del cliente sobre su experiencia de viaje con la agencia. Dos o tres líneas.”</p>
+          <div class="testimonio-autor">
+            <div class="testimonio-avatar"></div>
+            <div>
+              <p class="testimonio-nombre">Nombre Apellido</p>
+              <p class="testimonio-viaje">Viaje a Destino</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <div>
+        <h2 class="newsletter-titulo">Recibe ofertas exclusivas</h2>
+        <p>Suscríbete y no te pierdas ningún chollo de viaje</p>
+      </div>
+      <form class="newsletter-formulario">
+        <input type="email" name="email" placeholder="tu@email.com" aria-label="Tu email" required>
+        <button type="submit" class="boton boton-principal">Suscribirme</button>
+      </form>
+    </section>
+
   </main>
 
   <footer class="pie">
@@ -94,6 +338,8 @@
       </ul>
     </div>
   </footer>
+
+  <script src="js/inicio.js"></script>
 
 </body>
 </html>
