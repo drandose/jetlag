@@ -49,6 +49,16 @@ function categoriasDe(p) {
   return categorias;
 }
 
+// ¿Se muestra el viaje con la categoría elegida?
+// - Ofertas: solo los viajes en oferta que no son paquete completo
+// - Paquetes: todos los paquetes completos, también los que están rebajados
+function coincideCategoria(p, categoria) {
+  const categorias = categoriasDe(p);
+  if (categoria === "") return true;
+  if (categoria === "oferta") return categorias.includes("oferta") && !categorias.includes("paquete");
+  return categorias.includes(categoria);
+}
+
 // Lee "tipo" de la URL; si no está o no es válido devuelve "" (todos)
 function tipoDeLaUrl() {
   const tipo = new URLSearchParams(window.location.search).get("tipo");
@@ -116,7 +126,7 @@ function paquetesFiltrados() {
     (tipos.length === 0 || tipos.includes(p.tipo)) &&
     (duraciones.length === 0 || duraciones.includes(duracionDe(p.noches))) &&
     p.valoracion >= valoracionMin &&
-    (categoria === "" || categoriasDe(p).includes(categoria))
+    coincideCategoria(p, categoria)
   );
 
   const orden = document.getElementById("ordenar").value;
