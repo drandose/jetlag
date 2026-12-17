@@ -77,6 +77,15 @@ function pintarTitulo(tipo) {
   document.getElementById("titulo-pagina").textContent = titulo;
   document.getElementById("migas-actual").textContent = titulo;
   document.title = titulo + " | Jetlag";
+
+  // Marca en el menú de la cabecera la sección actual: Destinos, Ofertas o Paquetes
+  const enlace = tipo ? "explorar-viajes.html?tipo=" + tipo : "explorar-viajes.html";
+  document.querySelectorAll(".cabecera .menu a").forEach(function (a) {
+    const esActual = a.getAttribute("href") === enlace;
+    a.classList.toggle("actual", esActual);
+    if (esActual) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
 }
 
 // Al abrir la página: marca en la barra lateral la opción que viene en la URL

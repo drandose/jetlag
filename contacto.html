@@ -13,13 +13,87 @@
 </head>
 <body>
 
-  <!-- Aquí va la cabecera común -->
+  <header class="cabecera">
+    <a href="index.html" class="logo">
+      <img src="img/logo-jetlag.png" alt="" class="logo-icono">
+      Jetlag
+    </a>
+
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="explorar-viajes.html">Destinos</a></li>
+        <li><a href="explorar-viajes.html?tipo=ofertas">Ofertas</a></li>
+        <li><a href="explorar-viajes.html?tipo=paquetes">Paquetes</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contacto.html" class="actual" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="cabecera-acciones">
+      <div class="selector-idioma">
+        <span class="bandera-espana"></span>
+        ES ▾
+      </div>
+      <a href="explorar-viajes.html" class="boton boton-principal">Reservar</a>
+    </div>
+  </header>
 
   <main>
 
   </main>
 
-  <!-- Aquí va el pie común -->
+  <footer class="pie">
+    <div class="pie-columnas">
+      <div>
+        <a href="index.html" class="logo">
+          <img src="img/logo-jetlag.png" alt="" class="logo-icono">
+          Jetlag
+        </a>
+        <p class="pie-descripcion">Breve descripción de la agencia y su propuesta de valor.</p>
+      </div>
+
+      <div>
+        <h2 class="pie-titulo">Destinos</h2>
+        <ul class="pie-lista">
+          <li><a href="explorar-viajes.html">Europa</a></li>
+          <li><a href="explorar-viajes.html">Asia</a></li>
+          <li><a href="explorar-viajes.html">América</a></li>
+          <li><a href="explorar-viajes.html">África</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pie-titulo">Empresa</h2>
+        <ul class="pie-lista">
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+          <li><a href="#">Prensa</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pie-titulo">Contacto</h2>
+        <ul class="pie-lista">
+          <li><a href="tel:+00000000000">+00 000 000 000</a></li>
+          <li><a href="mailto:info@agencia.com">info@agencia.com</a></li>
+          <li>Dirección, Ciudad</li>
+          <li><a href="#">Redes sociales</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pie-legal">
+      <p>© 2026 Jetlag. Todos los derechos reservados.</p>
+      <ul>
+        <li><a href="#">Aviso legal</a></li>
+        <li><a href="#">Privacidad</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </footer>
 
   <script src="js/contacto.js"></script>
 </body>
