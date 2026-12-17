@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reserva | Jetlag</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -41,6 +42,135 @@
   </header>
 
   <main>
+
+    <!-- Cabecera de la página -->
+    <section class="cabecera-pagina">
+      <p class="migas">
+        <a href="index.html">Inicio</a> &nbsp;/&nbsp;
+        <a href="ficha-paquete.html" id="migas-paquete">Título del paquete</a> &nbsp;/&nbsp;
+        <span>Reserva</span>
+      </p>
+      <h1>Reserva tu viaje</h1>
+
+      <ol class="pasos">
+        <li class="paso paso-activo" id="paso-1"><span class="paso-numero">1</span> Tus datos</li>
+        <li class="paso-linea" id="linea-1" aria-hidden="true"></li>
+        <li class="paso" id="paso-2"><span class="paso-numero">2</span> Viajeros</li>
+        <li class="paso-linea" id="linea-2" aria-hidden="true"></li>
+        <li class="paso" id="paso-3"><span class="paso-numero">3</span> Confirmación</li>
+      </ol>
+    </section>
+
+    <!-- Formulario y resumen -->
+    <section class="reserva">
+
+      <form id="formulario-reserva" class="formulario" novalidate>
+
+        <!-- Datos de contacto -->
+        <fieldset class="tarjeta">
+          <legend>Datos de contacto</legend>
+
+          <div class="fila">
+            <div class="grupo">
+              <label class="campo">
+                <span class="campo-etiqueta">NOMBRE</span>
+                <input type="text" id="nombre" name="nombre" data-regla="nombre" placeholder="Nombre" autocomplete="given-name">
+              </label>
+              <p class="error" id="error-nombre"></p>
+            </div>
+            <div class="grupo">
+              <label class="campo">
+                <span class="campo-etiqueta">APELLIDOS</span>
+                <input type="text" id="apellidos" name="apellidos" data-regla="nombre" placeholder="Apellidos" autocomplete="family-name">
+              </label>
+              <p class="error" id="error-apellidos"></p>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="grupo">
+              <label class="campo">
+                <span class="campo-etiqueta">EMAIL</span>
+                <input type="email" id="email" name="email" data-regla="email" placeholder="tu@email.com" autocomplete="email">
+              </label>
+              <p class="error" id="error-email"></p>
+            </div>
+            <div class="grupo">
+              <label class="campo">
+                <span class="campo-etiqueta">TELÉFONO</span>
+                <input type="tel" id="telefono" name="telefono" data-regla="telefono" placeholder="+00 000 000 000" autocomplete="tel">
+              </label>
+              <p class="error" id="error-telefono"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Viajeros: las filas se crean desde js/reserva.js -->
+        <fieldset class="tarjeta">
+          <legend>Viajeros</legend>
+
+          <div id="lista-viajeros" class="lista-viajeros"></div>
+
+          <button type="button" id="anadir-viajero" class="boton-anadir">
+            <span aria-hidden="true">+</span> Añadir viajero
+          </button>
+        </fieldset>
+
+        <!-- Comentarios -->
+        <fieldset class="tarjeta">
+          <legend>Comentarios</legend>
+          <label class="campo campo-texto">
+            <span class="campo-etiqueta">PETICIONES ESPECIALES</span>
+            <textarea id="comentarios" name="comentarios" placeholder="Alergias, habitación, accesibilidad…"></textarea>
+          </label>
+        </fieldset>
+
+        <!-- Aceptación -->
+        <div class="aceptacion">
+          <div>
+            <label class="casilla">
+              <input type="checkbox" id="terminos">
+              Acepto los términos y condiciones y la política de privacidad
+            </label>
+            <p class="error" id="error-terminos"></p>
+          </div>
+          <label class="casilla">
+            <input type="checkbox" id="ofertas">
+            Quiero recibir ofertas por email
+          </label>
+        </div>
+
+        <!-- Botones -->
+        <div class="acciones">
+          <a href="ficha-paquete.html" class="boton boton-secundario" id="volver">Volver</a>
+          <button type="submit" class="boton boton-principal">Confirmar reserva</button>
+        </div>
+
+      </form>
+
+      <!-- Resumen del pedido -->
+      <aside class="resumen">
+        <h2>Resumen</h2>
+        <div class="resumen-imagen" id="resumen-imagen">Imagen</div>
+        <p class="resumen-titulo" id="resumen-titulo">Título del paquete</p>
+        <p class="resumen-destino" id="resumen-destino">Destino, País</p>
+
+        <hr>
+        <dl>
+          <div class="resumen-fila"><dt>Fechas</dt><dd id="resumen-fechas">dd/mm – dd/mm</dd></div>
+          <div class="resumen-fila"><dt>Noches</dt><dd id="resumen-noches">0</dd></div>
+          <div class="resumen-fila"><dt>Viajeros</dt><dd id="resumen-viajeros">1 adulto</dd></div>
+        </dl>
+        <hr>
+        <dl>
+          <div class="resumen-fila"><dt>Subtotal</dt><dd id="resumen-subtotal">000 €</dd></div>
+          <div class="resumen-fila"><dt>Impuestos y tasas</dt><dd id="resumen-impuestos">00 €</dd></div>
+        </dl>
+        <hr>
+        <div class="resumen-fila resumen-total"><span>Total</span><span id="resumen-total">000 €</span></div>
+      </aside>
+
+    </section>
 
   </main>
 
@@ -95,6 +225,7 @@
     </div>
   </footer>
 
+  <script src="js/paquetes.js"></script>
   <script src="js/reserva.js"></script>
 </body>
 </html>
