@@ -115,3 +115,71 @@ body {
   height: 16px;
   background: linear-gradient(#AA151B 25%, #F1BF00 25%, #F1BF00 75%, #AA151B 75%);
 }
+
+/* Pie de página */
+.pie {
+  padding: 64px 80px;
+  background-color: var(--color-oscuro);
+  color: var(--color-bordes);
+  font-size: 14px;
+}
+
+.pie-columnas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+}
+
+.pie .logo {
+  font-size: 18px;
+}
+
+.pie .logo-icono {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+}
+
+.pie-descripcion {
+  margin-top: 14px;
+  line-height: 17px;
+}
+
+.pie-titulo {
+  margin-bottom: 12px;
+  color: var(--color-blanco);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pie-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+
+.pie a {
+  color: var(--color-bordes);
+  text-decoration: none;
+}
+
+.pie a:hover {
+  color: var(--color-blanco);
+}
+
+/* Línea legal, separada de las columnas por una raya fina */
+.pie-legal {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-texto-secundario);
+  font-size: 13px;
+}
+
+.pie-legal ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
