@@ -1,2 +1,429 @@
 /* Responsable: @Tonyjcob */
 /* Estilos de la pantalla Ficha de paquete */
+
+/* ---------- Título y valoración ---------- */
+.titulo-paquete {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 80px;
+}
+
+.migas {
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.migas a {
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+}
+
+.migas a:hover {
+  text-decoration: underline;
+}
+
+.titulo-paquete h1 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.titulo-meta {
+  font-size: 15px;
+  color: var(--color-texto-secundario);
+}
+
+/* ---------- Galería ---------- */
+.galeria {
+  display: flex;
+  gap: 16px;
+  padding: 0 80px 40px;
+}
+
+.galeria-principal,
+.miniatura {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bordes);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.galeria-principal {
+  flex: 1;
+  height: 480px;
+}
+
+.galeria-miniaturas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 480px;
+  flex-shrink: 0;
+}
+
+.miniatura {
+  height: 232px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.miniatura:hover {
+  opacity: 0.8;
+}
+
+/* ---------- Contenido + reserva ---------- */
+.contenido {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 8px 80px 72px;
+}
+
+.detalle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bloque h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.descripcion {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-texto-secundario);
+}
+
+/* Qué incluye: dos columnas con check */
+.incluye {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 32px;
+  list-style: none;
+  font-size: 15px;
+  color: var(--color-texto);
+}
+
+.incluye li::before {
+  content: "✓";
+  margin-right: 10px;
+  font-weight: 700;
+  color: var(--color-principal);
+}
+
+/* Itinerario */
+.bloque-itinerario {
+  gap: 20px;
+}
+
+.itinerario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+}
+
+.itinerario li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.dia-numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-bordes);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.dia-titulo {
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.dia-texto {
+  font-size: 15px;
+  color: var(--color-texto-secundario);
+}
+
+.mapa {
+  display: block;
+  width: 100%;
+  height: 280px;
+  border: none;
+  background-color: var(--color-bordes);
+}
+
+/* ---------- Tarjeta de reserva ---------- */
+.tarjeta-reserva {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 400px;
+  flex-shrink: 0;
+  padding: 28px;
+  border: 1.5px solid var(--color-bordes);
+  border-radius: 14px;
+  background-color: var(--color-blanco);
+}
+
+.precio {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.precio-desde,
+.precio-persona {
+  padding-bottom: 6px;
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.precio-cifra {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 8px;
+  background-color: var(--color-blanco);
+}
+
+.campo:focus-within {
+  border-color: var(--color-principal);
+}
+
+.campo-etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.campo input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-texto);
+}
+
+.campo input::placeholder {
+  color: var(--color-texto);
+  opacity: 0.6;
+}
+
+/* Viajeros con botones − y + */
+.campo-viajeros {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.campo-viajeros p {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--color-texto);
+}
+
+.contador {
+  display: flex;
+  gap: 8px;
+}
+
+.contador button {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--color-principal);
+  border-radius: 50%;
+  background-color: var(--color-blanco);
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--color-principal);
+  cursor: pointer;
+}
+
+.contador button:hover {
+  background-color: var(--color-fondo-alterno);
+}
+
+.contador button:disabled {
+  border-color: var(--color-bordes);
+  color: var(--color-bordes);
+  cursor: not-allowed;
+}
+
+/* Botones */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.boton-principal {
+  border: none;
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+}
+
+.boton-principal:hover {
+  opacity: 0.9;
+}
+
+.boton-secundario {
+  border: 1.5px solid var(--color-principal);
+  background-color: var(--color-blanco);
+  color: var(--color-principal);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-fondo-alterno);
+}
+
+.nota {
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-texto-secundario);
+}
+
+/* ---------- Paquetes relacionados ---------- */
+.relacionados {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 64px 80px 72px;
+  background-color: var(--color-fondo-alterno);
+}
+
+.relacionados h2 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tarjeta-paquete {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-bordes);
+  border-radius: 12px;
+  background-color: var(--color-blanco);
+  text-decoration: none;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.tarjeta-paquete:hover {
+  box-shadow: 0 8px 24px rgba(10, 46, 39, 0.1);
+  transform: translateY(-2px);
+}
+
+.tarjeta-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  background-color: var(--color-bordes);
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.tarjeta-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+}
+
+.tarjeta-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.tarjeta-titulo {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.tarjeta-detalle {
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.tarjeta-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tarjeta-desde {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}
+
+.tarjeta-precio {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+/* Foto de Wikipedia encima del recuadro gris */
+.con-foto {
+  background-size: cover;
+  background-position: center;
+  color: transparent;
+}
+
+.creditos {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}

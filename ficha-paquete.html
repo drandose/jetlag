@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ficha de paquete | Jetlag</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,9 +18,300 @@
 
   <main>
 
+    <!-- Título y valoración -->
+    <section class="titulo-paquete">
+      <p class="migas">
+        <a href="index.html">Inicio</a> &nbsp;/&nbsp;
+        <a href="explorar-viajes.html">Explorar viajes</a> &nbsp;/&nbsp;
+        <span id="migas-titulo">Título del paquete</span>
+      </p>
+      <h1 id="titulo">Título del paquete</h1>
+      <p class="titulo-meta" id="meta">★ 4,8 (120 opiniones) &nbsp; · &nbsp; Destino, País &nbsp; · &nbsp; 0 noches</p>
+    </section>
+
+    <!-- Galería: al pulsar una miniatura pasa a ser la principal -->
+    <section class="galeria">
+      <div class="galeria-principal" id="imagen-principal">Imagen principal</div>
+      <div class="galeria-miniaturas">
+        <button type="button" class="miniatura">Imagen 2</button>
+        <button type="button" class="miniatura">Imagen 3</button>
+        <button type="button" class="miniatura">Imagen 4</button>
+        <button type="button" class="miniatura">Imagen 5</button>
+      </div>
+    </section>
+
+    <!-- Contenido + reserva -->
+    <section class="contenido">
+
+      <div class="detalle">
+        <div class="bloque">
+          <h2>Descripción</h2>
+          <p class="descripcion" id="descripcion">
+            Texto descriptivo del viaje. Aquí se explica en dos o tres párrafos qué hace especial este destino,
+            para quién es ideal y qué experiencias incluye.
+          </p>
+        </div>
+
+        <div class="bloque">
+          <h2>Qué incluye</h2>
+          <ul class="incluye">
+            <li>Vuelos ida y vuelta</li>
+            <li>Desayunos incluidos</li>
+            <li id="incluye-noches">Alojamiento 0 noches</li>
+            <li>Seguro de viaje</li>
+            <li>Traslados aeropuerto</li>
+            <li>Asistencia 24/7</li>
+          </ul>
+        </div>
+
+        <div class="bloque bloque-itinerario">
+          <h2>Itinerario</h2>
+          <ol class="itinerario">
+            <li>
+              <span class="dia-numero">1</span>
+              <div>
+                <p class="dia-titulo">Día 1 · Título de la jornada</p>
+                <p class="dia-texto">Breve descripción de las actividades previstas para este día del viaje.</p>
+              </div>
+            </li>
+            <li>
+              <span class="dia-numero">2</span>
+              <div>
+                <p class="dia-titulo">Día 2 · Título de la jornada</p>
+                <p class="dia-texto">Breve descripción de las actividades previstas para este día del viaje.</p>
+              </div>
+            </li>
+            <li>
+              <span class="dia-numero">3</span>
+              <div>
+                <p class="dia-titulo">Día 3 · Título de la jornada</p>
+                <p class="dia-texto">Breve descripción de las actividades previstas para este día del viaje.</p>
+              </div>
+            </li>
+            <li>
+              <span class="dia-numero">4</span>
+              <div>
+                <p class="dia-titulo">Día 4 · Título de la jornada</p>
+                <p class="dia-texto">Breve descripción de las actividades previstas para este día del viaje.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="bloque">
+          <h2>Ubicación</h2>
+          <iframe class="mapa" id="mapa" title="Mapa del destino" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- Tarjeta de reserva -->
+      <aside class="tarjeta-reserva">
+        <p class="precio">
+          <span class="precio-desde">desde</span>
+          <span class="precio-cifra" id="precio">000 €</span>
+          <span class="precio-persona">/ persona</span>
+        </p>
+
+        <label class="campo">
+          <span class="campo-etiqueta">FECHAS</span>
+          <input type="text" placeholder="Selecciona fechas">
+        </label>
+
+        <div class="campo campo-viajeros">
+          <div>
+            <span class="campo-etiqueta">VIAJEROS</span>
+            <p id="texto-viajeros">1 adulto</p>
+          </div>
+          <div class="contador">
+            <button type="button" id="menos" aria-label="Quitar viajero">−</button>
+            <button type="button" id="mas" aria-label="Añadir viajero">+</button>
+          </div>
+        </div>
+
+        <a href="reserva.html" class="boton boton-principal" id="reservar">Reservar ahora</a>
+        <a href="contacto.html" class="boton boton-secundario">Solicitar presupuesto</a>
+        <p class="nota">Cancelación gratuita hasta 15 días antes de la salida.</p>
+      </aside>
+
+    </section>
+
+    <!-- Paquetes relacionados -->
+    <section class="relacionados">
+      <h2>También te puede interesar</h2>
+      <div class="rejilla" id="relacionados"></div>
+      <p class="creditos">Fotos: Wikimedia Commons (licencias libres)</p>
+    </section>
+
   </main>
 
   <!-- Aquí va el pie común -->
 
+  <script>
+    // Mismos paquetes que en Explorar viajes (la web no tiene base de datos)
+    const paquetes = [
+      { nombre: "Escapada a Lisboa", destino: "Lisboa, Portugal", tipo: "ciudad", noches: 3, precio: 420, valoracion: 4.7, foto: "Belém_Tower", ciudad: "Lisbon" },
+      { nombre: "Playas de Bali", destino: "Bali, Indonesia", tipo: "playa", noches: 9, precio: 1890, valoracion: 4.9, foto: "Tanah_Lot", ciudad: "Bali" },
+      { nombre: "Roma imperial", destino: "Roma, Italia", tipo: "cultural", noches: 4, precio: 640, valoracion: 4.8, foto: "Colosseum", ciudad: "Rome" },
+      { nombre: "Safari en Kenia", destino: "Nairobi, Kenia", tipo: "aventura", noches: 8, precio: 2650, valoracion: 4.9, foto: "Maasai_Mara", ciudad: "Maasai_Mara" },
+      { nombre: "Nueva York en 5 días", destino: "Nueva York, EE. UU.", tipo: "ciudad", noches: 5, precio: 1350, valoracion: 4.6, foto: "Times_Square", ciudad: "New_York_City" },
+      { nombre: "Riviera Maya", destino: "Cancún, México", tipo: "playa", noches: 7, precio: 1480, valoracion: 4.5, foto: "Tulum", ciudad: "Riviera_Maya" },
+      { nombre: "Templos de Kioto", destino: "Kioto, Japón", tipo: "cultural", noches: 8, precio: 2190, valoracion: 4.9, foto: "Fushimi_Inari-taisha", ciudad: "Kyoto" },
+      { nombre: "Fiordos noruegos", destino: "Bergen, Noruega", tipo: "aventura", noches: 6, precio: 1290, valoracion: 4.7, foto: "Geirangerfjord", ciudad: "Bergen" },
+      { nombre: "Fin de semana en París", destino: "París, Francia", tipo: "ciudad", noches: 2, precio: 380, valoracion: 4.4, foto: "Eiffel_Tower", ciudad: "Paris" },
+      { nombre: "Islas griegas", destino: "Santorini, Grecia", tipo: "playa", noches: 6, precio: 1120, valoracion: 4.8, foto: "Oia,_Greece", ciudad: "Santorini" },
+      { nombre: "Marrakech y desierto", destino: "Marrakech, Marruecos", tipo: "aventura", noches: 4, precio: 560, valoracion: 4.3, foto: "Jemaa_el-Fnaa", ciudad: "Marrakesh" },
+      { nombre: "Ruta por Andalucía", destino: "Sevilla, España", tipo: "cultural", noches: 5, precio: 490, valoracion: 4.6, foto: "Plaza_de_España,_Seville", ciudad: "Seville" },
+      { nombre: "Islandia y auroras", destino: "Reikiavik, Islandia", tipo: "aventura", noches: 5, precio: 1590, valoracion: 4.8, foto: "Jökulsárlón", ciudad: "Iceland" },
+      { nombre: "Praga de cuento", destino: "Praga, Chequia", tipo: "ciudad", noches: 3, precio: 450, valoracion: 3.9, foto: "Charles_Bridge", ciudad: "Prague" },
+      { nombre: "Maldivas todo incluido", destino: "Malé, Maldivas", tipo: "playa", noches: 10, precio: 2980, valoracion: 5.0, foto: "Baa_Atoll", ciudad: "Maldives" },
+      { nombre: "Egipto de los faraones", destino: "El Cairo, Egipto", tipo: "cultural", noches: 7, precio: 1190, valoracion: 4.5, foto: "Giza_pyramid_complex", ciudad: "Giza_pyramid_complex" },
+      { nombre: "Ámsterdam en bici", destino: "Ámsterdam, Países Bajos", tipo: "ciudad", noches: 3, precio: 510, valoracion: 4.2, foto: "Canals_of_Amsterdam", ciudad: "Amsterdam" },
+      { nombre: "Costa Rica salvaje", destino: "San José, Costa Rica", tipo: "aventura", noches: 9, precio: 2240, valoracion: 4.7, foto: "Arenal_Volcano", ciudad: "Costa_Rica" }
+    ];
+    paquetes.forEach((p, i) => p.id = i);
+
+    const tipos = { playa: "playa", ciudad: "ciudad", aventura: "aventura", cultural: "cultura" };
+    const formatoEuros = numero => numero.toLocaleString("es-ES") + " €";
+    const formatoNota = numero => numero.toFixed(1).replace(".", ",");
+
+    // ---------- Fotos de Wikipedia ----------
+    // La web no tiene imágenes propias, así que pedimos a la API de Wikipedia
+    // la foto principal de cada artículo (las fotos son de Wikimedia Commons, con licencia libre).
+    // Si no hay internet, se queda el recuadro gris de "Imagen".
+    const API_WIKI = "https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query";
+
+    async function fotosWiki(titulos, ancho) {
+      const fotos = {};
+      try {
+        const url = API_WIKI + "&redirects=1&prop=pageimages&piprop=thumbnail" +
+          "&pithumbsize=" + ancho + "&titles=" + encodeURIComponent(titulos.join("|"));
+        const datos = (await (await fetch(url)).json()).query;
+
+        // Wikipedia puede cambiar el título (espacios, redirecciones): seguimos esos cambios
+        const cambios = {};
+        (datos.normalized || []).concat(datos.redirects || []).forEach(c => cambios[c.from] = c.to);
+        const porTitulo = {};
+        Object.values(datos.pages).forEach(p => { if (p.thumbnail) porTitulo[p.title] = p.thumbnail.source; });
+
+        titulos.forEach(function (original) {
+          let titulo = original;
+          while (cambios[titulo]) titulo = cambios[titulo];
+          if (porTitulo[titulo]) fotos[original] = porTitulo[titulo];
+        });
+      } catch (error) {
+        console.log("No se han podido cargar las fotos:", error);
+      }
+      return fotos;
+    }
+
+    // Pone la foto de fondo en un recuadro de imagen
+    function ponerFoto(elemento, url) {
+      if (!url) return;
+      elemento.style.backgroundImage = `url("${url}")`;
+      elemento.classList.add("con-foto");
+    }
+
+    // Fotos de la galería: las del artículo de Wikipedia del destino
+    async function fotosGaleria(pagina, ancho) {
+      try {
+        const url = API_WIKI + "&redirects=1&generator=images&gimlimit=50" +
+          "&prop=imageinfo&iiprop=url|mime&iiurlwidth=" + ancho +
+          "&titles=" + encodeURIComponent(pagina);
+        const datos = (await (await fetch(url)).json()).query;
+        return Object.values(datos.pages)
+          .filter(p => p.imageinfo && p.imageinfo[0].mime === "image/jpeg")
+          .map(p => p.imageinfo[0].thumburl);
+      } catch (error) {
+        console.log("No se han podido cargar las fotos de la galería:", error);
+        return [];
+      }
+    }
+
+    // ---------- Paquete elegido ----------
+    // Explorar viajes nos manda su número en la dirección: ficha-paquete.html?id=3
+    const id = Number(new URLSearchParams(window.location.search).get("id"));
+    const paquete = paquetes[id] || paquetes[0];
+
+    document.title = paquete.nombre + " | Jetlag";
+    document.getElementById("migas-titulo").textContent = paquete.nombre;
+    document.getElementById("titulo").textContent = paquete.nombre;
+    document.getElementById("meta").innerHTML =
+      `★ ${formatoNota(paquete.valoracion)} (${40 + id * 13} opiniones) &nbsp; · &nbsp; ${paquete.destino} &nbsp; · &nbsp; ${paquete.noches} noches`;
+    document.getElementById("descripcion").textContent =
+      `${paquete.nombre} es un viaje de ${tipos[paquete.tipo]} de ${paquete.noches} noches en ${paquete.destino}. ` +
+      `Incluye vuelo y hotel, para que solo tengas que preocuparte de disfrutar del destino a tu ritmo.`;
+    document.getElementById("incluye-noches").textContent = `Alojamiento ${paquete.noches} noches`;
+    document.getElementById("precio").textContent = formatoEuros(paquete.precio);
+    document.getElementById("mapa").src =
+      "https://maps.google.com/maps?q=" + encodeURIComponent(paquete.destino) + "&z=11&output=embed";
+
+    // ---------- Galería ----------
+    const principal = document.getElementById("imagen-principal");
+    const miniaturas = document.querySelectorAll(".miniatura");
+
+    // Al pulsar una miniatura se cambia por la principal (texto y foto)
+    miniaturas.forEach(function (miniatura) {
+      miniatura.addEventListener("click", function () {
+        const texto = principal.textContent;
+        const fondo = principal.style.backgroundImage;
+        principal.textContent = miniatura.textContent;
+        principal.style.backgroundImage = miniatura.style.backgroundImage;
+        miniatura.textContent = texto;
+        miniatura.style.backgroundImage = fondo;
+      });
+    });
+
+    Promise.all([fotosWiki([paquete.foto], 1200), fotosGaleria(paquete.ciudad, 600)])
+      .then(function ([portada, galeria]) {
+        // Si el artículo no tiene foto principal, usamos la primera de la galería
+        const fotoPrincipal = portada[paquete.foto] || galeria.shift();
+        ponerFoto(principal, fotoPrincipal);
+        galeria.filter(url => url !== fotoPrincipal).slice(0, 4)
+          .forEach((url, i) => ponerFoto(miniaturas[i], url));
+      });
+
+    // ---------- Viajeros (entre 1 y 6) ----------
+    let viajeros = 1;
+    const menos = document.getElementById("menos");
+    const mas = document.getElementById("mas");
+
+    function pintarViajeros() {
+      document.getElementById("texto-viajeros").textContent =
+        viajeros + (viajeros === 1 ? " adulto" : " adultos");
+      // La reserva recibe el paquete y los viajeros en la dirección
+      document.getElementById("reservar").href =
+        "reserva.html?id=" + paquete.id + "&viajeros=" + viajeros;
+      menos.disabled = viajeros <= 1;
+      mas.disabled = viajeros >= 6;
+    }
+
+    menos.addEventListener("click", function () { viajeros--; pintarViajeros(); });
+    mas.addEventListener("click", function () { viajeros++; pintarViajeros(); });
+    pintarViajeros();
+
+    // ---------- Paquetes relacionados: del mismo tipo ----------
+    const relacionados = paquetes
+      .filter(p => p.id !== paquete.id)
+      .sort((a, b) => (b.tipo === paquete.tipo) - (a.tipo === paquete.tipo))
+      .slice(0, 3);
+
+    document.getElementById("relacionados").innerHTML = relacionados.map(p => `
+      <a href="ficha-paquete.html?id=${p.id}" class="tarjeta-paquete">
+        <div class="tarjeta-imagen" data-foto="${p.foto}">Imagen</div>
+        <div class="tarjeta-contenido">
+          <p class="tarjeta-meta">★ ${formatoNota(p.valoracion)} · ${p.destino}</p>
+          <p class="tarjeta-titulo">${p.nombre}</p>
+          <p class="tarjeta-detalle">${p.noches} noches · Vuelo + hotel</p>
+          <div class="tarjeta-pie">
+            <div><p class="tarjeta-desde">desde</p><p class="tarjeta-precio">${formatoEuros(p.precio)}</p></div>
+            <span class="boton boton-principal">Ver detalles</span>
+          </div>
+        </div>
+      </a>`).join("");
+
+    fotosWiki(relacionados.map(p => p.foto), 640).then(function (fotos) {
+      document.querySelectorAll("#relacionados [data-foto]").forEach(div => ponerFoto(div, fotos[div.dataset.foto]));
+    });
+  </script>
 </body>
 </html>
