@@ -44,6 +44,31 @@ body {
   color: var(--color-blanco);
 }
 
+.boton-principal:hover {
+  filter: brightness(0.9);
+}
+
+/* Botón blanco con borde y texto del color principal */
+.boton-secundario {
+  background-color: var(--color-blanco);
+  color: var(--color-principal);
+  border: 1.5px solid var(--color-principal);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-fondo-alterno);
+}
+
+/* Botón blanco sin borde, para usar sobre fondos de color principal */
+.boton-blanco {
+  background-color: var(--color-blanco);
+  color: var(--color-principal);
+}
+
+.boton-blanco:hover {
+  background-color: var(--color-fondo-alterno);
+}
+
 /* Cabecera */
 .cabecera {
   display: flex;
@@ -182,4 +207,111 @@ body {
   display: flex;
   gap: 24px;
   list-style: none;
+}
+
+/* Secciones */
+.seccion {
+  padding: 72px 80px;
+}
+
+.seccion-alterna {
+  background-color: var(--color-fondo-alterno);
+}
+
+.encabezado-seccion {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.titulo-seccion {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 41px;
+}
+
+.subtitulo-seccion {
+  margin-top: 8px;
+  color: var(--color-texto-secundario);
+  font-size: 16px;
+}
+
+/* Tarjetas */
+.tarjeta {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-bordes);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tarjeta-titulo {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 27px;
+}
+
+/* Hueco gris para las imágenes que todavía no tenemos */
+.hueco-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bordes);
+  color: var(--color-texto);
+  font-size: 14px;
+}
+
+.precio {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Campos de formulario: la etiqueta va dentro del recuadro, encima del valor */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 16px;
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-bordes);
+  border-radius: 8px;
+}
+
+.campo:focus-within {
+  border-color: var(--color-principal);
+}
+
+.campo-etiqueta {
+  color: var(--color-texto-secundario);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-texto);
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* Casillas de verificación */
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.casilla input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-principal);
 }
