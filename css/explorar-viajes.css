@@ -383,3 +383,36 @@
   font-size: 12px;
   color: var(--color-texto-secundario);
 }
+
+/* ---------- Ofertas y paquetes ---------- */
+/* La tarjeta sirve de referencia para colocar la etiqueta "Oferta" sobre la foto */
+.tarjeta-paquete {
+  position: relative;
+}
+
+.tarjeta-etiqueta {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--color-acento);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-blanco);
+}
+
+/* Precio anterior tachado, en su propia línea encima del rebajado */
+.tarjeta-precio-antes {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-texto-secundario);
+  text-decoration: line-through;
+}
+
+/* El precio no se parte en dos líneas aunque la tarjeta sea estrecha */
+.tarjeta-precio {
+  white-space: nowrap;
+}
