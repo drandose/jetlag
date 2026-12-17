@@ -1,2 +1,426 @@
 /* Responsable: @sergiorodriguezm11-bit */
 /* Estilos de la pantalla Reserva */
+
+/* ---------- Cabecera de la página ---------- */
+.cabecera-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px 80px;
+  background-color: var(--color-fondo-alterno);
+}
+
+.migas {
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.migas a {
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+}
+
+.migas a:hover {
+  text-decoration: underline;
+}
+
+.cabecera-pagina h1 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+/* Pasos 1 - 2 - 3 */
+.pasos {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.paso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-texto-secundario);
+}
+
+.paso-numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-bordes);
+  color: var(--color-texto);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.paso-activo {
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.paso-activo .paso-numero {
+  background-color: var(--color-principal);
+  color: var(--color-blanco);
+}
+
+.paso-linea {
+  width: 60px;
+  height: 2px;
+  background-color: var(--color-bordes);
+  transition: background-color 0.3s;
+}
+
+.paso-numero {
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Paso terminado: número en verde claro con el check */
+.paso-hecho {
+  color: var(--color-principal);
+}
+
+.paso-hecho .paso-numero {
+  background-color: var(--color-fondo-alterno);
+  border: 2px solid var(--color-principal);
+  color: var(--color-principal);
+}
+
+.paso-linea-hecha {
+  background-color: var(--color-principal);
+}
+
+/* ---------- Formulario + resumen ---------- */
+.reserva {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 48px 80px 72px;
+}
+
+.formulario {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+/* Tarjetas del formulario */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 12px;
+  background-color: var(--color-blanco);
+}
+
+/* El legend no admite bien flex, así que lo sacamos del borde con float */
+.tarjeta legend {
+  float: left;
+  width: 100%;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.subtitulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.fila {
+  display: flex;
+  gap: 16px;
+}
+
+/* ---------- Viajeros que se añaden y quitan ---------- */
+.lista-viajeros {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.viajero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: aparecer 0.25s ease-out;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.viajero-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.boton-quitar {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-acento);
+  cursor: pointer;
+}
+
+.boton-quitar:hover {
+  text-decoration: underline;
+}
+
+.boton-anadir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  border: 1.5px dashed var(--color-principal);
+  border-radius: 8px;
+  background-color: var(--color-blanco);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-principal);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.boton-anadir span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.boton-anadir:hover {
+  background-color: var(--color-fondo-alterno);
+}
+
+.boton-anadir:disabled {
+  border-color: var(--color-bordes);
+  color: var(--color-texto-secundario);
+  cursor: not-allowed;
+}
+
+.grupo {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Campo: caja con la etiqueta arriba y el input debajo */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 8px;
+  background-color: var(--color-blanco);
+  cursor: text;
+}
+
+.campo:focus-within {
+  border-color: var(--color-principal);
+}
+
+.campo-etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-texto);
+  background: transparent;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--color-texto);
+  opacity: 0.6;
+}
+
+.campo-texto {
+  height: 120px;
+}
+
+.campo-texto textarea {
+  flex: 1;
+  resize: none;
+}
+
+/* Errores de validación */
+.campo-error {
+  border-color: var(--color-acento);
+}
+
+.error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-acento);
+}
+
+.error:empty {
+  display: none;
+}
+
+/* Casillas */
+.aceptacion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.casilla input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-principal);
+  cursor: pointer;
+}
+
+/* Botones */
+.acciones {
+  display: flex;
+  gap: 16px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton-principal {
+  border: none;
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+}
+
+.boton-principal:hover {
+  opacity: 0.9;
+}
+
+.boton-secundario {
+  border: 1.5px solid var(--color-principal);
+  background-color: var(--color-blanco);
+  color: var(--color-principal);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-fondo-alterno);
+}
+
+/* ---------- Resumen del pedido ---------- */
+.resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 400px;
+  flex-shrink: 0;
+  padding: 28px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 14px;
+  background-color: var(--color-fondo-alterno);
+}
+
+.resumen h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.resumen-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 160px;
+  border-radius: 10px;
+  background-color: var(--color-bordes);
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.resumen-titulo {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.resumen-destino {
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.resumen hr {
+  border: none;
+  height: 1px;
+  background-color: var(--color-bordes);
+}
+
+.resumen dl {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resumen-fila {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.resumen-fila dt {
+  color: var(--color-texto-secundario);
+}
+
+.resumen-fila dd {
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.resumen-total {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+/* Foto del destino encima del recuadro gris */
+.con-foto {
+  background-size: cover;
+  background-position: center;
+  color: transparent;
+}
