@@ -315,3 +315,41 @@ body {
   height: 18px;
   accent-color: var(--color-principal);
 }
+
+/* Cabecera de las páginas interiores: ruta, título y subtítulo */
+.cabecera-pagina {
+  padding: 48px 80px;
+  background-color: var(--color-fondo-alterno);
+}
+
+.ruta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--color-texto-secundario);
+  font-size: 14px;
+  list-style: none;
+}
+
+/* Barra entre los pasos de la ruta: Inicio / Nosotros */
+.ruta li + li::before {
+  content: "/";
+  margin-right: 8px;
+}
+
+.ruta a {
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+}
+
+.titulo-pagina {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+}
+
+.subtitulo-pagina {
+  margin-top: 10px;
+  color: var(--color-texto-secundario);
+  font-size: 16px;
+}
