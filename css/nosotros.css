@@ -1,2 +1,123 @@
 /* Responsable: @drandose */
 /* Estilos de la pantalla Nosotros */
+
+/* Nuestra historia: texto a la izquierda e imagen a la derecha */
+.historia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.historia-titulo {
+  margin-bottom: 16px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.historia-texto p {
+  margin-top: 16px;
+  color: var(--color-texto-secundario);
+  line-height: 19px;
+}
+
+.historia-imagen {
+  height: 360px;
+  border-radius: 12px;
+}
+
+/* Cifras */
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding: 56px 80px;
+  text-align: center;
+}
+
+.cifra-numero {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 53px;
+}
+
+.cifra-texto {
+  margin-top: 4px;
+  color: var(--color-texto-secundario);
+}
+
+/* Lo que nos define */
+.valores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  color: var(--color-texto-secundario);
+  text-align: center;
+  line-height: 18px;
+}
+
+.valor-icono {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background-color: var(--color-bordes);
+}
+
+.valor-titulo {
+  margin-bottom: 14px;
+  color: var(--color-texto);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Nuestro equipo */
+.equipo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+.persona-foto {
+  height: 260px;
+  border-radius: 12px;
+}
+
+.persona-nombre {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.persona-cargo {
+  margin-top: 12px;
+  color: var(--color-texto-secundario);
+  font-size: 14px;
+}
+
+/* Llamada a la acción con fondo de color principal */
+.llamada {
+  padding: 72px 80px;
+  background-color: var(--color-principal);
+  color: var(--color-blanco);
+  text-align: center;
+}
+
+.llamada-titulo {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 44px;
+}
+
+.llamada-texto {
+  margin-top: 20px;
+  font-size: 17px;
+}
+
+.llamada-botones {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
