@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contacto | Jetlag</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -41,6 +42,176 @@
   </header>
 
   <main>
+
+    <!-- Cabecera de la página -->
+    <section class="cabecera-pagina">
+      <p class="migas">
+        <a href="index.html">Inicio</a> &nbsp;/&nbsp; <span>Contacto</span>
+      </p>
+      <h1>Hablemos de tu próximo viaje</h1>
+      <p class="cabecera-texto">Cuéntanos qué buscas y te respondemos en menos de 24 horas</p>
+    </section>
+
+    <!-- Formulario + información -->
+    <section class="contacto">
+
+      <form id="formulario-contacto" class="tarjeta" novalidate>
+        <h2>Envíanos un mensaje</h2>
+
+        <div class="fila">
+          <div class="grupo">
+            <label class="campo">
+              <span class="campo-etiqueta">NOMBRE</span>
+              <input type="text" id="nombre" name="nombre" placeholder="Nombre" autocomplete="name">
+            </label>
+            <p class="error" id="error-nombre"></p>
+          </div>
+          <div class="grupo">
+            <label class="campo">
+              <span class="campo-etiqueta">EMAIL</span>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email">
+            </label>
+            <p class="error" id="error-email"></p>
+          </div>
+        </div>
+
+        <div class="fila">
+          <div class="grupo">
+            <label class="campo">
+              <span class="campo-etiqueta">TELÉFONO</span>
+              <input type="tel" id="telefono" name="telefono" placeholder="+00 000 000 000" autocomplete="tel">
+            </label>
+            <p class="error" id="error-telefono"></p>
+          </div>
+          <div class="grupo">
+            <label class="campo">
+              <span class="campo-etiqueta">ASUNTO</span>
+              <select id="asunto" name="asunto">
+                <option value="">Selecciona</option>
+                <option value="informacion">Información sobre un viaje</option>
+                <option value="reserva">Mi reserva</option>
+                <option value="grupos">Viajes para grupos</option>
+                <option value="otro">Otro</option>
+              </select>
+            </label>
+            <p class="error" id="error-asunto"></p>
+          </div>
+        </div>
+
+        <div class="grupo">
+          <label class="campo campo-texto">
+            <span class="campo-etiqueta">MENSAJE</span>
+            <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje…"></textarea>
+          </label>
+          <p class="error" id="error-mensaje"></p>
+        </div>
+
+        <div>
+          <label class="casilla">
+            <input type="checkbox" id="privacidad">
+            Acepto la política de privacidad
+          </label>
+          <p class="error" id="error-privacidad"></p>
+        </div>
+
+        <button type="submit" class="boton boton-principal">Enviar mensaje</button>
+
+        <p class="mensaje-enviado" id="mensaje-enviado" hidden>
+          ¡Gracias! Hemos recibido tu mensaje y te responderemos en menos de 24 horas.
+        </p>
+      </form>
+
+      <!-- Información de contacto -->
+      <aside class="informacion">
+        <div class="dato">
+          <div class="dato-icono" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          </div>
+          <div>
+            <p class="dato-titulo">Teléfono</p>
+            <p class="dato-valor"><a href="tel:+34910000000">+34 910 000 000</a></p>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="dato-icono" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </div>
+          <div>
+            <p class="dato-titulo">Email</p>
+            <p class="dato-valor"><a href="mailto:info@jetlag.com">info@jetlag.com</a></p>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="dato-icono" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <p class="dato-titulo">Dirección</p>
+            <p class="dato-valor">Calle de Luis de Salazar, 9, 28002 Madrid</p>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="dato-icono" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <p class="dato-titulo">Horario</p>
+            <p class="dato-valor">Lun–Vie 9:00–19:00</p>
+          </div>
+        </div>
+        <iframe
+          class="mapa"
+          title="Mapa de la oficina de Jetlag"
+          src="https://maps.google.com/maps?q=Calle%20de%20Luis%20de%20Salazar%209%2C%2028002%20Madrid&amp;z=16&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </aside>
+
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section class="faq">
+      <h2>Preguntas frecuentes</h2>
+
+      <div class="faq-lista">
+        <div class="faq-item">
+          <button type="button" class="faq-pregunta" aria-expanded="false">
+            ¿Cómo puedo modificar o cancelar mi reserva?
+            <span class="faq-icono">+</span>
+          </button>
+          <p class="faq-respuesta" hidden>
+            Escríbenos desde este formulario o llámanos indicando tu número de reserva y te ayudamos con el cambio o la cancelación.
+          </p>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-pregunta" aria-expanded="false">
+            ¿Qué formas de pago aceptan?
+            <span class="faq-icono">+</span>
+          </button>
+          <p class="faq-respuesta" hidden>
+            Aceptamos tarjeta de crédito o débito y transferencia bancaria.
+          </p>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-pregunta" aria-expanded="false">
+            ¿Los precios incluyen vuelos y tasas?
+            <span class="faq-icono">+</span>
+          </button>
+          <p class="faq-respuesta" hidden>
+            Sí, nuestros paquetes incluyen vuelo y hotel. Los impuestos y tasas aparecen desglosados en el resumen antes de pagar.
+          </p>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-pregunta" aria-expanded="false">
+            ¿Ofrecen viajes a medida para grupos?
+            <span class="faq-icono">+</span>
+          </button>
+          <p class="faq-respuesta" hidden>
+            Sí. Elige "Viajes para grupos" en el asunto del formulario y cuéntanos cuántos sois y a dónde queréis ir.
+          </p>
+        </div>
+      </div>
+    </section>
 
   </main>
 

@@ -1,2 +1,326 @@
 /* Responsable: @sergiorodriguezm11-bit */
 /* Estilos de la pantalla Contacto */
+
+/* ---------- Cabecera de la página ---------- */
+.cabecera-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 48px 80px;
+  background-color: var(--color-fondo-alterno);
+}
+
+.migas {
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.migas a {
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+}
+
+.migas a:hover {
+  text-decoration: underline;
+}
+
+.cabecera-pagina h1 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.cabecera-texto {
+  font-size: 16px;
+  color: var(--color-texto-secundario);
+}
+
+/* ---------- Formulario + información ---------- */
+.contacto {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 56px 80px 72px;
+}
+
+.tarjeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 32px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 12px;
+  background-color: var(--color-blanco);
+}
+
+.tarjeta h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.fila {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.grupo {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Campo: caja con la etiqueta arriba y el input debajo */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 8px;
+  background-color: var(--color-blanco);
+  cursor: text;
+}
+
+.campo:focus-within {
+  border-color: var(--color-principal);
+}
+
+.campo-etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-texto);
+  background: transparent;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--color-texto);
+  opacity: 0.6;
+}
+
+/* Desplegable sin el estilo del navegador, con una flecha propia */
+.campo select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235B6B66' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  cursor: pointer;
+}
+
+/* Mientras no se elige nada se ve como un placeholder */
+.campo select:invalid,
+.campo select.sin-elegir {
+  color: rgba(27, 43, 39, 0.6);
+}
+
+.campo select option {
+  color: var(--color-texto);
+}
+
+.campo select:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.campo-texto {
+  height: 160px;
+}
+
+.campo-texto textarea {
+  flex: 1;
+  resize: none;
+}
+
+/* Errores de validación */
+.campo-error {
+  border-color: var(--color-acento);
+}
+
+.error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-acento);
+}
+
+.error:empty {
+  display: none;
+}
+
+.mensaje-enviado {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background-color: var(--color-fondo-alterno);
+  color: var(--color-principal);
+  font-weight: 600;
+}
+
+/* Casilla */
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.casilla input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-principal);
+  cursor: pointer;
+}
+
+/* Botón */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-principal {
+  border: none;
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+}
+
+.boton-principal:hover {
+  opacity: 0.9;
+}
+
+/* Datos de contacto */
+.informacion {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 440px;
+  flex-shrink: 0;
+}
+
+.dato {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dato-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-fondo-alterno);
+  border: 1px solid var(--color-bordes);
+  color: var(--color-principal);
+}
+
+.dato-titulo {
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.dato-valor {
+  font-size: 16px;
+  color: var(--color-texto);
+}
+
+.dato-valor a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dato-valor a:hover {
+  color: var(--color-principal);
+  text-decoration: underline;
+}
+
+.mapa {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 12px;
+  background-color: var(--color-bordes);
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 64px 80px 72px;
+  background-color: var(--color-fondo-alterno);
+}
+
+.faq h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.faq-lista {
+  width: 100%;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-bordes);
+}
+
+.faq-pregunta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 22px 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-texto);
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-icono {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--color-texto-secundario);
+}
+
+.faq-respuesta {
+  padding-bottom: 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-texto-secundario);
+}
