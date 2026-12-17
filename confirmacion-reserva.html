@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Confirmación de reserva | Jetlag</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -24,7 +25,7 @@
         <li><a href="index.html">Inicio</a></li>
         <li><a href="explorar-viajes.html">Destinos</a></li>
         <li><a href="explorar-viajes.html?tipo=ofertas">Ofertas</a></li>
-        <li><a href="explorar-viajes.html?tipo=paquetes">Paquetes</a></li>
+        <li><a href="explorar-viajes.html?tipo=paquetes" class="actual" aria-current="page">Paquetes</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="contacto.html">Contacto</a></li>
@@ -41,6 +42,32 @@
   </header>
 
   <main>
+
+    <section class="confirmacion">
+      <div class="icono-exito" aria-hidden="true">✓</div>
+      <h1>¡Reserva confirmada!</h1>
+      <p class="confirmacion-texto">
+        Te hemos enviado los detalles a tu email. Nº de reserva: <span id="numero-reserva">000000</span>
+      </p>
+
+      <div class="resumen-viaje">
+        <div class="resumen-imagen" id="resumen-imagen" hidden></div>
+        <h2>Resumen de tu viaje</h2>
+        <dl>
+          <div class="resumen-fila"><dt>Paquete</dt><dd id="resumen-paquete">Título del paquete</dd></div>
+          <div class="resumen-fila"><dt>Destino</dt><dd id="resumen-destino">Destino, País</dd></div>
+          <div class="resumen-fila"><dt>Fechas</dt><dd id="resumen-fechas">dd/mm – dd/mm</dd></div>
+          <div class="resumen-fila"><dt>Viajeros</dt><dd id="resumen-viajeros">1 adulto</dd></div>
+        </dl>
+        <hr>
+        <div class="resumen-fila resumen-total"><span>Total pagado</span><span id="resumen-total">000 €</span></div>
+      </div>
+
+      <div class="acciones">
+        <a href="index.html" class="boton boton-principal">Volver al inicio</a>
+        <a href="explorar-viajes.html" class="boton boton-secundario">Explorar más viajes</a>
+      </div>
+    </section>
 
   </main>
 
@@ -95,5 +122,7 @@
     </div>
   </footer>
 
+  <script src="js/paquetes.js"></script>
+  <script src="js/confirmacion-reserva.js"></script>
 </body>
 </html>

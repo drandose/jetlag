@@ -1,2 +1,137 @@
 /* Responsable: @sergiorodriguezm11-bit */
 /* Estilos de la pantalla Confirmación de reserva */
+
+.confirmacion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 96px 80px 112px;
+  text-align: center;
+}
+
+.icono-exito {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-color: var(--color-principal);
+  color: var(--color-blanco);
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.confirmacion h1 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.confirmacion-texto {
+  font-size: 17px;
+  color: var(--color-texto-secundario);
+}
+
+/* Tarjeta con el resumen */
+.resumen-viaje {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 640px;
+  max-width: 100%;
+  padding: 32px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 14px;
+  background-color: var(--color-fondo-alterno);
+  text-align: left;
+}
+
+.resumen-viaje h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.resumen-viaje dl {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.resumen-viaje hr {
+  border: none;
+  height: 1px;
+  background-color: var(--color-bordes);
+}
+
+.resumen-fila {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.resumen-fila dt {
+  color: var(--color-texto-secundario);
+}
+
+.resumen-fila dd {
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.resumen-total {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+/* Botones */
+.acciones {
+  display: flex;
+  gap: 16px;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton-principal {
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+}
+
+.boton-principal:hover {
+  opacity: 0.9;
+}
+
+.boton-secundario {
+  border: 1.5px solid var(--color-principal);
+  background-color: var(--color-blanco);
+  color: var(--color-principal);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-fondo-alterno);
+}
+
+/* Foto del destino reservado, arriba de la tarjeta */
+.resumen-imagen {
+  height: 200px;
+  margin: -32px -32px 4px;
+  background-color: var(--color-bordes);
+  background-size: cover;
+  background-position: center;
+}
+
+.resumen-imagen[hidden] {
+  display: none;
+}
