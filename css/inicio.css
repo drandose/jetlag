@@ -18,14 +18,26 @@
   justify-content: center;
   height: 620px;
   padding: 0 80px;
-  background-color: var(--color-bordes);
+  position: relative;
+  background-image: url("../img/portada.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--color-blanco);
   text-align: center;
 }
 
-.hero-aviso {
-  margin-bottom: 20px;
-  color: var(--color-texto);
-  font-size: 13px;
+/* Capa oscura encima de la foto para que el texto blanco se lea bien */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-oscuro);
+  opacity: 0.55;
+}
+
+/* El contenido de la portada va por encima de la capa oscura */
+.hero > * {
+  position: relative;
 }
 
 .hero-titulo {
@@ -41,6 +53,7 @@
 
 .buscador {
   display: flex;
+  color: var(--color-texto);
   gap: 12px;
   width: 1080px;
   margin-top: 56px;
@@ -82,6 +95,15 @@
 
 .tarjeta-destino-imagen {
   height: 240px;
+}
+
+/* Las fotos llenan su hueco sin deformarse: se recorta lo que sobra */
+.tarjeta-destino-imagen,
+.tarjeta-oferta-imagen,
+.testimonio-avatar {
+  display: block;
+  width: 100%;
+  object-fit: cover;
 }
 
 .tarjeta-destino-contenido {
@@ -185,12 +207,17 @@
   text-align: center;
 }
 
+/* Círculo con el icono en el centro, del color principal */
 .ventaja-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 72px;
   height: 72px;
   margin: 0 auto 14px;
   border-radius: 50%;
-  background-color: var(--color-bordes);
+  background-color: var(--color-fondo-alterno);
+  color: var(--color-principal);
 }
 
 .ventaja-titulo {
@@ -226,7 +253,6 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: var(--color-bordes);
 }
 
 .testimonio-nombre {

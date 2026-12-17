@@ -22,6 +22,9 @@
 }
 
 .historia-imagen {
+  display: block;
+  width: 100%;
+  object-fit: cover;
   height: 360px;
   border-radius: 12px;
 }
@@ -56,12 +59,17 @@
   line-height: 18px;
 }
 
+/* Círculo con el icono en el centro, del color principal */
 .valor-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 72px;
   height: 72px;
   margin: 0 auto 14px;
   border-radius: 50%;
-  background-color: var(--color-bordes);
+  background-color: var(--color-fondo-alterno);
+  color: var(--color-principal);
 }
 
 .valor-titulo {
@@ -80,6 +88,9 @@
 }
 
 .persona-foto {
+  display: block;
+  width: 100%;
+  object-fit: cover;
   height: 260px;
   border-radius: 12px;
 }
