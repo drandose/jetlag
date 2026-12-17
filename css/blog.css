@@ -1,2 +1,299 @@
 /* Responsable: @Tonyjcob */
 /* Estilos de la pantalla Blog */
+
+/* ---------- Cabecera de la página ---------- */
+.cabecera-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 48px 80px;
+  background-color: var(--color-fondo-alterno);
+}
+
+.migas {
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.migas a {
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+}
+
+.migas a:hover {
+  text-decoration: underline;
+}
+
+.cabecera-pagina h1 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.cabecera-texto {
+  font-size: 16px;
+  color: var(--color-texto-secundario);
+}
+
+/* ---------- Artículo destacado ---------- */
+.destacado-seccion {
+  padding: 40px 80px;
+}
+
+.destacado {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--color-bordes);
+  border-radius: 14px;
+  background-color: var(--color-blanco);
+}
+
+.destacado-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 640px;
+  align-self: stretch;
+  min-height: 380px;
+  flex-shrink: 0;
+  background-color: var(--color-bordes);
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.destacado-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0 40px;
+}
+
+.destacado-texto h2 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-texto);
+}
+
+.categoria {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-principal);
+}
+
+.extracto {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-texto-secundario);
+}
+
+.fecha {
+  font-size: 13px;
+  color: var(--color-texto-secundario);
+}
+
+/* ---------- Últimos artículos ---------- */
+.articulos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 24px 80px 72px;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
+  width: 100%;
+}
+
+.tarjeta-articulo {
+  padding: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-bordes);
+  border-radius: 12px;
+  background-color: var(--color-blanco);
+  text-decoration: none;
+  animation: aparecer 0.3s ease-out;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.tarjeta-articulo:hover {
+  box-shadow: 0 8px 24px rgba(10, 46, 39, 0.1);
+  transform: translateY(-2px);
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tarjeta-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  background-color: var(--color-bordes);
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.tarjeta-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+}
+
+.tarjeta-titulo {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton-principal {
+  border: none;
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+}
+
+.boton-principal:hover {
+  opacity: 0.9;
+}
+
+.boton-secundario {
+  border: 1.5px solid var(--color-principal);
+  background-color: var(--color-blanco);
+  color: var(--color-principal);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-fondo-alterno);
+}
+
+.boton-secundario:disabled {
+  border-color: var(--color-bordes);
+  color: var(--color-texto-secundario);
+  cursor: default;
+}
+
+/* Foto de Wikipedia encima del recuadro gris */
+.con-foto {
+  background-size: cover;
+  background-position: center;
+  color: transparent;
+}
+
+.creditos {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}
+
+/* ---------- Ventana de lectura ---------- */
+.lectura-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background-color: rgba(10, 46, 39, 0.6);
+  animation: fundido 0.2s ease-out;
+}
+
+.lectura-fondo[hidden] {
+  display: none;
+}
+
+@keyframes fundido {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lectura {
+  position: relative;
+  width: 760px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  border-radius: 14px;
+  background-color: var(--color-blanco);
+}
+
+.lectura-cerrar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-blanco);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.lectura-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 340px;
+  background-color: var(--color-bordes);
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.lectura-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 32px 40px 40px;
+}
+
+.lectura-texto h2 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-texto);
+}
+
+#lectura-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-texto);
+}
+
+.lectura-entrada {
+  font-weight: 600;
+}

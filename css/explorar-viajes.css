@@ -1,2 +1,385 @@
 /* Responsable: @Tonyjcob */
 /* Estilos de la pantalla Explorar viajes */
+
+/* ---------- Cabecera de la página ---------- */
+.cabecera-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 48px 80px;
+  background-color: var(--color-fondo-alterno);
+}
+
+.migas {
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.migas a {
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+}
+
+.migas a:hover {
+  text-decoration: underline;
+}
+
+.cabecera-pagina h1 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.cabecera-texto {
+  font-size: 16px;
+  color: var(--color-texto-secundario);
+}
+
+/* ---------- Filtros + resultados ---------- */
+.explorar {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 56px 80px 72px;
+}
+
+.filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 280px;
+  flex-shrink: 0;
+  padding: 24px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 12px;
+  background-color: var(--color-blanco);
+}
+
+.filtros h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.filtro-grupo legend + * {
+  clear: both;
+}
+
+.filtro-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: none;
+}
+
+.filtro-titulo {
+  margin-bottom: 0;
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+/* Campo: caja con la etiqueta arriba y el input debajo */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 8px;
+  background-color: var(--color-blanco);
+  cursor: text;
+}
+
+.campo:focus-within {
+  border-color: var(--color-principal);
+}
+
+.campo-etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-texto);
+  background: transparent;
+}
+
+.campo input::placeholder {
+  color: var(--color-texto);
+  opacity: 0.6;
+}
+
+.campo select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235B6B66' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  cursor: pointer;
+}
+
+/* Barra de precio */
+#filtro-precio {
+  --relleno: 100%;
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--color-principal) var(--relleno), var(--color-bordes) var(--relleno));
+  cursor: pointer;
+}
+
+#filtro-precio::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--color-blanco);
+  border-radius: 50%;
+  background: var(--color-principal);
+  box-shadow: 0 0 0 1px var(--color-principal);
+}
+
+#filtro-precio::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-blanco);
+  border-radius: 50%;
+  background: var(--color-principal);
+}
+
+.precio-rango {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--color-texto-secundario);
+}
+
+/* Casillas */
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.casilla input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-principal);
+  cursor: pointer;
+}
+
+/* Botones */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.boton-principal {
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+}
+
+.boton-principal:hover {
+  opacity: 0.9;
+}
+
+.boton-ancho {
+  width: 100%;
+}
+
+.boton-limpiar {
+  margin-top: -12px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-principal);
+  cursor: pointer;
+}
+
+.boton-limpiar:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Resultados ---------- */
+.resultados {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.barra-resultados {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+#contador {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.campo-ordenar {
+  width: 240px;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+.tarjeta-paquete {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-bordes);
+  border-radius: 12px;
+  background-color: var(--color-blanco);
+  text-decoration: none;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.tarjeta-paquete:hover {
+  box-shadow: 0 8px 24px rgba(10, 46, 39, 0.1);
+  transform: translateY(-2px);
+}
+
+.tarjeta-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  background-color: var(--color-bordes);
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.tarjeta-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+}
+
+.tarjeta-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+}
+
+.tarjeta-titulo {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.tarjeta-detalle {
+  font-size: 14px;
+  color: var(--color-texto-secundario);
+}
+
+.tarjeta-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.tarjeta-desde {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}
+
+.tarjeta-precio {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.sin-resultados {
+  padding: 48px 0;
+  font-size: 16px;
+  color: var(--color-texto-secundario);
+}
+
+/* Paginación */
+.paginacion {
+  display: flex;
+  gap: 8px;
+}
+
+.pagina {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-bordes);
+  border-radius: 8px;
+  background-color: var(--color-blanco);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.pagina:hover {
+  border-color: var(--color-principal);
+}
+
+.pagina-activa {
+  border-color: var(--color-principal);
+  background-color: var(--color-principal);
+  color: var(--color-blanco);
+}
+
+/* Foto de Wikipedia encima del recuadro gris */
+.con-foto {
+  background-size: cover;
+  background-position: center;
+  color: transparent;
+}
+
+.tarjeta-imagen {
+  transition: transform 0.4s;
+}
+
+.tarjeta-paquete:hover .con-foto {
+  transform: scale(1.04);
+}
+
+.creditos {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+}

@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Explorar viajes | Jetlag</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,9 +18,281 @@
 
   <main>
 
+    <!-- Cabecera de la página -->
+    <section class="cabecera-pagina">
+      <p class="migas"><a href="index.html">Inicio</a> &nbsp;/&nbsp; <span>Explorar viajes</span></p>
+      <h1>Explora nuestros viajes</h1>
+      <p class="cabecera-texto">Encuentra destinos, ofertas y paquetes para tu próxima escapada</p>
+    </section>
+
+    <!-- Filtros + resultados -->
+    <section class="explorar">
+
+      <form id="filtros" class="filtros">
+        <h2>Filtros</h2>
+
+        <label class="campo">
+          <span class="campo-etiqueta">DESTINO</span>
+          <input type="text" id="filtro-destino" placeholder="¿A dónde quieres ir?">
+        </label>
+
+        <label class="campo">
+          <span class="campo-etiqueta">FECHAS</span>
+          <input type="text" id="filtro-fechas" placeholder="dd/mm – dd/mm">
+        </label>
+
+        <div class="filtro-grupo">
+          <p class="filtro-titulo">Precio máximo</p>
+          <input type="range" id="filtro-precio" min="200" max="3000" step="50" value="3000">
+          <div class="precio-rango">
+            <span>200 €</span>
+            <span id="precio-valor">3.000 €</span>
+          </div>
+        </div>
+
+        <fieldset class="filtro-grupo">
+          <legend class="filtro-titulo">Tipo de viaje</legend>
+          <label class="casilla"><input type="checkbox" name="tipo" value="playa"> Playa</label>
+          <label class="casilla"><input type="checkbox" name="tipo" value="ciudad"> Ciudad</label>
+          <label class="casilla"><input type="checkbox" name="tipo" value="aventura"> Aventura</label>
+          <label class="casilla"><input type="checkbox" name="tipo" value="cultural"> Cultural</label>
+        </fieldset>
+
+        <fieldset class="filtro-grupo">
+          <legend class="filtro-titulo">Duración</legend>
+          <label class="casilla"><input type="checkbox" name="duracion" value="corta"> 1–3 noches</label>
+          <label class="casilla"><input type="checkbox" name="duracion" value="media"> 4–7 noches</label>
+          <label class="casilla"><input type="checkbox" name="duracion" value="larga"> 8+ noches</label>
+        </fieldset>
+
+        <fieldset class="filtro-grupo">
+          <legend class="filtro-titulo">Valoración</legend>
+          <label class="casilla"><input type="radio" name="valoracion" value="4"> 4★ o más</label>
+          <label class="casilla"><input type="radio" name="valoracion" value="3"> 3★ o más</label>
+        </fieldset>
+
+        <button type="submit" class="boton boton-principal boton-ancho">Aplicar filtros</button>
+        <button type="reset" class="boton-limpiar">Quitar filtros</button>
+      </form>
+
+      <div class="resultados">
+        <div class="barra-resultados">
+          <p id="contador">0 resultados</p>
+          <label class="campo campo-ordenar">
+            <span class="campo-etiqueta">ORDENAR POR</span>
+            <select id="ordenar">
+              <option value="relevancia">Relevancia</option>
+              <option value="precio-asc">Precio: de menor a mayor</option>
+              <option value="precio-desc">Precio: de mayor a menor</option>
+              <option value="valoracion">Mejor valorados</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="lista-paquetes" class="rejilla"></div>
+
+        <p id="sin-resultados" class="sin-resultados" hidden>
+          No hay viajes con esos filtros. Prueba a quitar alguno.
+        </p>
+
+        <nav id="paginacion" class="paginacion" aria-label="Páginas"></nav>
+        <p class="creditos">Fotos: Wikimedia Commons (licencias libres)</p>
+      </div>
+
+    </section>
+
   </main>
 
   <!-- Aquí va el pie común -->
 
+  <script>
+    // Paquetes de ejemplo (la web no tiene base de datos)
+    const paquetes = [
+      { nombre: "Escapada a Lisboa", destino: "Lisboa, Portugal", tipo: "ciudad", noches: 3, precio: 420, valoracion: 4.7, foto: "Belém_Tower" },
+      { nombre: "Playas de Bali", destino: "Bali, Indonesia", tipo: "playa", noches: 9, precio: 1890, valoracion: 4.9, foto: "Tanah_Lot" },
+      { nombre: "Roma imperial", destino: "Roma, Italia", tipo: "cultural", noches: 4, precio: 640, valoracion: 4.8, foto: "Colosseum" },
+      { nombre: "Safari en Kenia", destino: "Nairobi, Kenia", tipo: "aventura", noches: 8, precio: 2650, valoracion: 4.9, foto: "Maasai_Mara" },
+      { nombre: "Nueva York en 5 días", destino: "Nueva York, EE. UU.", tipo: "ciudad", noches: 5, precio: 1350, valoracion: 4.6, foto: "Times_Square" },
+      { nombre: "Riviera Maya", destino: "Cancún, México", tipo: "playa", noches: 7, precio: 1480, valoracion: 4.5, foto: "Tulum" },
+      { nombre: "Templos de Kioto", destino: "Kioto, Japón", tipo: "cultural", noches: 8, precio: 2190, valoracion: 4.9, foto: "Fushimi_Inari-taisha" },
+      { nombre: "Fiordos noruegos", destino: "Bergen, Noruega", tipo: "aventura", noches: 6, precio: 1290, valoracion: 4.7, foto: "Geirangerfjord" },
+      { nombre: "Fin de semana en París", destino: "París, Francia", tipo: "ciudad", noches: 2, precio: 380, valoracion: 4.4, foto: "Eiffel_Tower" },
+      { nombre: "Islas griegas", destino: "Santorini, Grecia", tipo: "playa", noches: 6, precio: 1120, valoracion: 4.8, foto: "Oia,_Greece" },
+      { nombre: "Marrakech y desierto", destino: "Marrakech, Marruecos", tipo: "aventura", noches: 4, precio: 560, valoracion: 4.3, foto: "Jemaa_el-Fnaa" },
+      { nombre: "Ruta por Andalucía", destino: "Sevilla, España", tipo: "cultural", noches: 5, precio: 490, valoracion: 4.6, foto: "Plaza_de_España,_Seville" },
+      { nombre: "Islandia y auroras", destino: "Reikiavik, Islandia", tipo: "aventura", noches: 5, precio: 1590, valoracion: 4.8, foto: "Jökulsárlón" },
+      { nombre: "Praga de cuento", destino: "Praga, Chequia", tipo: "ciudad", noches: 3, precio: 450, valoracion: 3.9, foto: "Charles_Bridge" },
+      { nombre: "Maldivas todo incluido", destino: "Malé, Maldivas", tipo: "playa", noches: 10, precio: 2980, valoracion: 5.0, foto: "Baa_Atoll" },
+      { nombre: "Egipto de los faraones", destino: "El Cairo, Egipto", tipo: "cultural", noches: 7, precio: 1190, valoracion: 4.5, foto: "Giza_pyramid_complex" },
+      { nombre: "Ámsterdam en bici", destino: "Ámsterdam, Países Bajos", tipo: "ciudad", noches: 3, precio: 510, valoracion: 4.2, foto: "Canals_of_Amsterdam" },
+      { nombre: "Costa Rica salvaje", destino: "San José, Costa Rica", tipo: "aventura", noches: 9, precio: 2240, valoracion: 4.7, foto: "Arenal_Volcano" }
+    ];
+
+    // Cada paquete guarda su posición para enlazar a su ficha (ficha-paquete.html?id=0)
+    paquetes.forEach((p, i) => p.id = i);
+
+    const POR_PAGINA = 9;
+    let paginaActual = 1;
+
+    const formatoEuros = numero => numero.toLocaleString("es-ES") + " €";
+    const marcados = nombre =>
+      Array.from(document.querySelectorAll(`input[name="${nombre}"]:checked`)).map(c => c.value);
+
+    function duracionDe(noches) {
+      if (noches <= 3) return "corta";
+      if (noches <= 7) return "media";
+      return "larga";
+    }
+
+    // Quita tildes y pasa a minúsculas para comparar textos
+    const normalizar = texto => texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+    function paquetesFiltrados() {
+      const destino = normalizar(document.getElementById("filtro-destino").value.trim());
+      const precioMax = Number(document.getElementById("filtro-precio").value);
+      const tipos = marcados("tipo");
+      const duraciones = marcados("duracion");
+      const valoracionMin = Number(marcados("valoracion")[0] || 0);
+
+      const lista = paquetes.filter(p =>
+        (destino === "" || normalizar(p.destino + " " + p.nombre).includes(destino)) &&
+        p.precio <= precioMax &&
+        (tipos.length === 0 || tipos.includes(p.tipo)) &&
+        (duraciones.length === 0 || duraciones.includes(duracionDe(p.noches))) &&
+        p.valoracion >= valoracionMin
+      );
+
+      const orden = document.getElementById("ordenar").value;
+      if (orden === "precio-asc") lista.sort((a, b) => a.precio - b.precio);
+      if (orden === "precio-desc") lista.sort((a, b) => b.precio - a.precio);
+      if (orden === "valoracion") lista.sort((a, b) => b.valoracion - a.valoracion);
+      return lista;
+    }
+
+    function tarjeta(p) {
+      return `
+        <a href="ficha-paquete.html?id=${p.id}" class="tarjeta-paquete">
+          <div class="tarjeta-imagen" data-foto="${p.foto}">Imagen</div>
+          <div class="tarjeta-contenido">
+            <p class="tarjeta-meta">★ ${p.valoracion.toFixed(1).replace(".", ",")} · ${p.destino}</p>
+            <p class="tarjeta-titulo">${p.nombre}</p>
+            <p class="tarjeta-detalle">${p.noches} noches · Vuelo + hotel</p>
+            <div class="tarjeta-pie">
+              <div>
+                <p class="tarjeta-desde">desde</p>
+                <p class="tarjeta-precio">${formatoEuros(p.precio)}</p>
+              </div>
+              <span class="boton boton-principal">Ver detalles</span>
+            </div>
+          </div>
+        </a>`;
+    }
+
+    // ---------- Fotos de Wikipedia ----------
+    // La web no tiene imágenes propias, así que pedimos a la API de Wikipedia
+    // la foto principal de cada artículo (las fotos son de Wikimedia Commons, con licencia libre).
+    // Si no hay internet, se queda el recuadro gris de "Imagen".
+    const API_WIKI = "https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query";
+
+    async function fotosWiki(titulos, ancho) {
+      const fotos = {};
+      try {
+        const url = API_WIKI + "&redirects=1&prop=pageimages&piprop=thumbnail" +
+          "&pithumbsize=" + ancho + "&titles=" + encodeURIComponent(titulos.join("|"));
+        const datos = (await (await fetch(url)).json()).query;
+
+        // Wikipedia puede cambiar el título (espacios, redirecciones): seguimos esos cambios
+        const cambios = {};
+        (datos.normalized || []).concat(datos.redirects || []).forEach(c => cambios[c.from] = c.to);
+        const porTitulo = {};
+        Object.values(datos.pages).forEach(p => { if (p.thumbnail) porTitulo[p.title] = p.thumbnail.source; });
+
+        titulos.forEach(function (original) {
+          let titulo = original;
+          while (cambios[titulo]) titulo = cambios[titulo];
+          if (porTitulo[titulo]) fotos[original] = porTitulo[titulo];
+        });
+      } catch (error) {
+        console.log("No se han podido cargar las fotos:", error);
+      }
+      return fotos;
+    }
+
+    // Pone la foto de fondo en un recuadro de imagen
+    function ponerFoto(elemento, url) {
+      if (!url) return;
+      elemento.style.backgroundImage = `url("${url}")`;
+      elemento.classList.add("con-foto");
+    }
+
+    let fotos = {};
+
+    function pintarFotos() {
+      document.querySelectorAll("#lista-paquetes [data-foto]").forEach(function (div) {
+        ponerFoto(div, fotos[div.dataset.foto]);
+      });
+    }
+
+    function pintar() {
+      const lista = paquetesFiltrados();
+      const paginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+      paginaActual = Math.min(paginaActual, paginas);
+
+      const inicio = (paginaActual - 1) * POR_PAGINA;
+      document.getElementById("lista-paquetes").innerHTML =
+        lista.slice(inicio, inicio + POR_PAGINA).map(tarjeta).join("");
+      pintarFotos();
+
+      document.getElementById("contador").textContent =
+        lista.length + (lista.length === 1 ? " resultado" : " resultados");
+      document.getElementById("sin-resultados").hidden = lista.length > 0;
+
+      // Paginación: 1, 2, 3 y la flecha de siguiente
+      const nav = document.getElementById("paginacion");
+      nav.innerHTML = "";
+      if (lista.length <= POR_PAGINA) return;
+      for (let i = 1; i <= paginas; i++) {
+        nav.innerHTML += `<button type="button" class="pagina${i === paginaActual ? " pagina-activa" : ""}" data-pagina="${i}">${i}</button>`;
+      }
+      if (paginaActual < paginas) {
+        nav.innerHTML += `<button type="button" class="pagina" data-pagina="${paginaActual + 1}" aria-label="Siguiente">›</button>`;
+      }
+    }
+
+    document.getElementById("paginacion").addEventListener("click", function (e) {
+      const boton = e.target.closest("[data-pagina]");
+      if (!boton) return;
+      paginaActual = Number(boton.dataset.pagina);
+      pintar();
+      document.querySelector(".resultados").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // El precio se actualiza mientras se mueve la barra
+    const precio = document.getElementById("filtro-precio");
+    function pintarPrecio() {
+      document.getElementById("precio-valor").textContent = formatoEuros(Number(precio.value));
+      const porcentaje = (precio.value - precio.min) / (precio.max - precio.min) * 100;
+      precio.style.setProperty("--relleno", porcentaje + "%");
+    }
+    precio.addEventListener("input", pintarPrecio);
+
+    // Los filtros se aplican solos al cambiarlos, y también con el botón
+    const filtros = document.getElementById("filtros");
+    filtros.addEventListener("input", function () { paginaActual = 1; pintar(); });
+    filtros.addEventListener("submit", function (e) { e.preventDefault(); paginaActual = 1; pintar(); });
+    filtros.addEventListener("reset", function () {
+      setTimeout(function () { pintarPrecio(); paginaActual = 1; pintar(); });
+    });
+    document.getElementById("ordenar").addEventListener("change", pintar);
+
+    pintarPrecio();
+    pintar();
+
+    // Las fotos llegan después; cuando llegan se ponen en las tarjetas
+    fotosWiki(paquetes.map(p => p.foto), 640).then(function (resultado) {
+      fotos = resultado;
+      pintarFotos();
+    });
+  </script>
 </body>
 </html>

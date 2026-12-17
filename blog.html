@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog | Jetlag</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,9 +18,233 @@
 
   <main>
 
+    <!-- Cabecera de la página -->
+    <section class="cabecera-pagina">
+      <p class="migas"><a href="index.html">Inicio</a> &nbsp;/&nbsp; <span>Blog</span></p>
+      <h1>Blog de viajes</h1>
+      <p class="cabecera-texto">Guías, consejos e inspiración para tu próximo destino</p>
+    </section>
+
+    <!-- Artículo destacado -->
+    <section class="destacado-seccion">
+      <article class="destacado" id="destacado"></article>
+    </section>
+
+    <!-- Últimos artículos -->
+    <section class="articulos">
+      <div id="lista-articulos" class="rejilla"></div>
+      <button type="button" id="cargar-mas" class="boton boton-secundario">Cargar más artículos</button>
+      <p class="creditos">Fotos: Wikimedia Commons (licencias libres)</p>
+    </section>
+
+    <!-- Ventana para leer un artículo -->
+    <div class="lectura-fondo" id="lectura" hidden>
+      <article class="lectura" role="dialog" aria-modal="true" aria-labelledby="lectura-titulo">
+        <button type="button" class="lectura-cerrar" id="cerrar" aria-label="Cerrar">×</button>
+        <div class="lectura-imagen" id="lectura-imagen">Imagen</div>
+        <div class="lectura-texto">
+          <p class="categoria" id="lectura-categoria"></p>
+          <h2 id="lectura-titulo"></h2>
+          <p class="fecha" id="lectura-fecha"></p>
+          <div id="lectura-cuerpo"></div>
+          <a href="explorar-viajes.html" class="boton boton-principal">Ver viajes</a>
+        </div>
+      </article>
+    </div>
+
   </main>
 
   <!-- Aquí va el pie común -->
 
+  <script>
+    // Artículos de ejemplo (la web no tiene base de datos)
+    const articulos = [
+      { titulo: "Cómo ver auroras boreales en Islandia", categoria: "GUÍAS", fecha: "10 dic 2026", minutos: 8, foto: "Aurora",
+        extracto: "Cuándo ir, dónde alejarse de las luces de la ciudad y qué llevar para aguantar el frío mientras esperas al cielo verde.",
+        cuerpo: ["La temporada de auroras en Islandia va de septiembre a abril. Las mejores noches son las despejadas y sin luna, lejos de Reikiavik.",
+                 "Consulta cada tarde la previsión de actividad solar y la nubosidad. Con un índice Kp de 3 o más ya merece la pena salir.",
+                 "Lleva ropa por capas, un trípode y paciencia: a veces aparecen a las diez de la noche y otras a las tres de la madrugada."] },
+      { titulo: "48 horas en Lisboa sin prisas", categoria: "CIUDADES", fecha: "5 dic 2026", minutos: 5, foto: "Belém_Tower",
+        extracto: "Tranvías, miradores y pasteles de nata: una ruta para disfrutar de la ciudad en un fin de semana.",
+        cuerpo: ["Empieza por la Alfama a primera hora, cuando las calles aún están tranquilas, y sube al mirador de Santa Lucía.",
+                 "Coge el tranvía 28 para cruzar el centro y termina el día en Belém con un pastel de nata recién hecho."] },
+      { titulo: "Las playas más bonitas de Santorini", categoria: "PLAYAS", fecha: "1 dic 2026", minutos: 6, foto: "Oia,_Greece",
+        extracto: "Arena roja, negra y blanca en una misma isla. Te contamos cuál elegir según el plan que tengas.",
+        cuerpo: ["Red Beach es la más famosa por su color, pero llega temprano porque se llena enseguida.",
+                 "Si buscas tranquilidad, Perissa y Vlychada tienen más espacio y buenos chiringuitos."] },
+      { titulo: "Ruta en coche por los fiordos noruegos", categoria: "AVENTURA", fecha: "26 nov 2026", minutos: 7, foto: "Geirangerfjord",
+        extracto: "Carreteras de montaña, ferris y miradores imposibles en una semana entre Bergen y Geiranger.",
+        cuerpo: ["Alquila el coche en Bergen y combina la carretera con los ferris que cruzan los fiordos.",
+                 "No te pierdas el mirador de Dalsnibba sobre el Geirangerfjord ni la carretera de los Trolls."] },
+      { titulo: "Kioto en otoño: templos y hojas rojas", categoria: "CULTURA", fecha: "20 nov 2026", minutos: 6, foto: "Kinkaku-ji",
+        extracto: "La mejor época para ver los arces encendidos y los templos con menos calor y más color.",
+        cuerpo: ["Finales de noviembre es el momento perfecto para ver los arces rojos en Kioto.",
+                 "Visita el Pabellón Dorado a primera hora y el santuario Fushimi Inari al atardecer."] },
+      { titulo: "Tu primer safari: qué llevar en la maleta", categoria: "CONSEJOS", fecha: "14 nov 2026", minutos: 5, foto: "Maasai_Mara",
+        extracto: "Ropa de colores neutros, prismáticos y poco equipaje: lo básico para disfrutar sin agobios.",
+        cuerpo: ["En las avionetas internas el equipaje suele estar limitado a 15 kilos en bolsa blanda.",
+                 "Lleva ropa beige o caqui, una chaqueta para las mañanas frías y unos buenos prismáticos."] },
+      { titulo: "Nueva York con poco presupuesto", categoria: "CIUDADES", fecha: "8 nov 2026", minutos: 7, foto: "Central_Park",
+        extracto: "Museos con entrada voluntaria, ferris gratis y paseos que no cuestan nada en la Gran Manzana.",
+        cuerpo: ["El ferri de Staten Island es gratis y pasa delante de la Estatua de la Libertad.",
+                 "Recorre Central Park y el High Line a pie, y aprovecha las tardes gratuitas de algunos museos."] },
+      { titulo: "Marrakech: perderse en la medina", categoria: "CULTURA", fecha: "2 nov 2026", minutos: 5, foto: "Jemaa_el-Fnaa",
+        extracto: "Zocos, riads y la plaza Jemaa el-Fna al caer la noche, con consejos para regatear sin miedo.",
+        cuerpo: ["La plaza Jemaa el-Fna cambia por completo al anochecer, cuando llegan los puestos de comida.",
+                 "Regatear es parte de la experiencia: empieza ofreciendo un tercio del precio y negocia con calma."] },
+      { titulo: "Snorkel en las Maldivas", categoria: "PLAYAS", fecha: "27 oct 2026", minutos: 4, foto: "Coral_reef",
+        extracto: "Arrecifes a pocos metros de la orilla, tortugas y mantas: las mejores zonas para meterse al agua.",
+        cuerpo: ["Muchos hoteles tienen arrecife propio, así que puedes hacer snorkel saliendo desde la playa.",
+                 "Usa crema solar respetuosa con el coral y no toques ni pises el arrecife."] },
+      { titulo: "Ámsterdam en bici: tres rutas fáciles", categoria: "CIUDADES", fecha: "21 oct 2026", minutos: 5, foto: "Canals_of_Amsterdam",
+        extracto: "Canales, molinos y parques para recorrer la ciudad como un local, sin cuestas y sin prisa.",
+        cuerpo: ["Alquila la bici para todo el día y respeta los carriles: aquí la bicicleta manda.",
+                 "Una ruta muy fácil va por los canales del centro hasta el parque Vondel."] },
+      { titulo: "Las pirámides de Giza: cómo organizar la visita", categoria: "CULTURA", fecha: "15 oct 2026", minutos: 6, foto: "Giza_pyramid_complex",
+        extracto: "A qué hora ir, qué entradas comprar y cómo evitar las aglomeraciones y el calor.",
+        cuerpo: ["Llega a la apertura para evitar el calor y los grupos grandes.",
+                 "La entrada general no incluye el interior de la Gran Pirámide, que se paga aparte."] },
+      { titulo: "Costa Rica para amantes de la naturaleza", categoria: "AVENTURA", fecha: "9 oct 2026", minutos: 7, foto: "Arenal_Volcano",
+        extracto: "Volcanes, selva y playas en un mismo viaje: el itinerario ideal de diez días.",
+        cuerpo: ["Combina el volcán Arenal, el bosque nuboso de Monteverde y la costa del Pacífico.",
+                 "La época seca, de diciembre a abril, es la más cómoda para moverse por el país."] },
+      { titulo: "Roma en tres días: lo imprescindible", categoria: "CIUDADES", fecha: "3 oct 2026", minutos: 6, foto: "Colosseum",
+        extracto: "Coliseo, Vaticano y Trastevere en una ruta pensada para no pasar el día haciendo colas.",
+        cuerpo: ["Compra con antelación las entradas del Coliseo y de los Museos Vaticanos.",
+                 "Deja una tarde libre para pasear por el Trastevere y cenar en una trattoria."] }
+    ];
+
+    // ---------- Fotos de Wikipedia ----------
+    // La web no tiene imágenes propias, así que pedimos a la API de Wikipedia
+    // la foto principal de cada artículo (las fotos son de Wikimedia Commons, con licencia libre).
+    // Si no hay internet, se queda el recuadro gris de "Imagen".
+    const API_WIKI = "https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query";
+
+    async function fotosWiki(titulos, ancho) {
+      const fotos = {};
+      try {
+        const url = API_WIKI + "&redirects=1&prop=pageimages&piprop=thumbnail" +
+          "&pithumbsize=" + ancho + "&titles=" + encodeURIComponent(titulos.join("|"));
+        const datos = (await (await fetch(url)).json()).query;
+
+        // Wikipedia puede cambiar el título (espacios, redirecciones): seguimos esos cambios
+        const cambios = {};
+        (datos.normalized || []).concat(datos.redirects || []).forEach(c => cambios[c.from] = c.to);
+        const porTitulo = {};
+        Object.values(datos.pages).forEach(p => { if (p.thumbnail) porTitulo[p.title] = p.thumbnail.source; });
+
+        titulos.forEach(function (original) {
+          let titulo = original;
+          while (cambios[titulo]) titulo = cambios[titulo];
+          if (porTitulo[titulo]) fotos[original] = porTitulo[titulo];
+        });
+      } catch (error) {
+        console.log("No se han podido cargar las fotos:", error);
+      }
+      return fotos;
+    }
+
+    // Pone la foto de fondo en un recuadro de imagen
+    function ponerFoto(elemento, url) {
+      if (!url) return;
+      elemento.style.backgroundImage = `url("${url}")`;
+      elemento.classList.add("con-foto");
+    }
+
+    let fotos = {};
+
+    // Pone la foto en todos los recuadros que la estén esperando
+    function pintarFotos() {
+      document.querySelectorAll("[data-foto]").forEach(div => ponerFoto(div, fotos[div.dataset.foto]));
+    }
+
+    // ---------- Destacado: el primer artículo ----------
+    const destacado = articulos[0];
+    document.getElementById("destacado").innerHTML = `
+      <div class="destacado-imagen" data-foto="${destacado.foto}">Imagen destacada</div>
+      <div class="destacado-texto">
+        <p class="categoria">DESTACADO · ${destacado.categoria}</p>
+        <h2>${destacado.titulo}</h2>
+        <p class="extracto">${destacado.extracto}</p>
+        <p class="fecha">${destacado.fecha} · ${destacado.minutos} min de lectura</p>
+        <button type="button" class="boton boton-principal" data-articulo="0">Leer artículo</button>
+      </div>`;
+
+    // ---------- Últimos artículos: 6 y "Cargar más" añade 3 ----------
+    const lista = document.getElementById("lista-articulos");
+    const botonMas = document.getElementById("cargar-mas");
+    let mostrados = 1;
+
+    function tarjeta(articulo, i) {
+      return `
+        <button type="button" class="tarjeta-articulo" data-articulo="${i}">
+          <div class="tarjeta-imagen" data-foto="${articulo.foto}">Imagen</div>
+          <div class="tarjeta-contenido">
+            <p class="categoria">${articulo.categoria}</p>
+            <p class="tarjeta-titulo">${articulo.titulo}</p>
+            <p class="extracto">${articulo.extracto}</p>
+            <p class="fecha">${articulo.fecha} · ${articulo.minutos} min de lectura</p>
+          </div>
+        </button>`;
+    }
+
+    function cargar(cuantos) {
+      const hasta = Math.min(mostrados + cuantos, articulos.length);
+      for (let i = mostrados; i < hasta; i++) {
+        lista.insertAdjacentHTML("beforeend", tarjeta(articulos[i], i));
+      }
+      mostrados = hasta;
+      pintarFotos();
+
+      if (mostrados >= articulos.length) {
+        botonMas.textContent = "No hay más artículos";
+        botonMas.disabled = true;
+      }
+    }
+
+    botonMas.addEventListener("click", () => cargar(3));
+    cargar(6);
+
+    // ---------- Leer un artículo ----------
+    const lectura = document.getElementById("lectura");
+
+    function abrir(i) {
+      const articulo = articulos[i];
+      const imagen = document.getElementById("lectura-imagen");
+      imagen.dataset.foto = articulo.foto;
+      imagen.style.backgroundImage = "";
+      imagen.classList.remove("con-foto");
+      document.getElementById("lectura-categoria").textContent = articulo.categoria;
+      document.getElementById("lectura-titulo").textContent = articulo.titulo;
+      document.getElementById("lectura-fecha").textContent = `${articulo.fecha} · ${articulo.minutos} min de lectura`;
+      document.getElementById("lectura-cuerpo").innerHTML =
+        `<p class="lectura-entrada">${articulo.extracto}</p>` +
+        articulo.cuerpo.map(parrafo => `<p>${parrafo}</p>`).join("");
+      pintarFotos();
+      lectura.hidden = false;
+      document.body.style.overflow = "hidden";
+      document.getElementById("cerrar").focus();
+    }
+
+    function cerrar() {
+      lectura.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    // Cualquier elemento con data-articulo abre ese artículo
+    document.addEventListener("click", function (e) {
+      const elemento = e.target.closest("[data-articulo]");
+      if (elemento) abrir(Number(elemento.dataset.articulo));
+    });
+    document.getElementById("cerrar").addEventListener("click", cerrar);
+    lectura.addEventListener("click", e => { if (e.target === lectura) cerrar(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !lectura.hidden) cerrar(); });
+
+    // ---------- Fotos ----------
+    fotosWiki(articulos.map(a => a.foto), 900).then(function (resultado) {
+      fotos = resultado;
+      pintarFotos();
+    });
+  </script>
 </body>
 </html>
